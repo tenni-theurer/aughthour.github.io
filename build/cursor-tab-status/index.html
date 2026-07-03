@@ -141,6 +141,23 @@ This stops Claude Code&#x27;s built-in auto-title from clobbering our custom nam
 # Stores the base name (keyed by the pty device) so the status hooks (tab-state.sh) can
 # re-prefix it with working/done markers, then writes the title to the pty. This runs
 # while Claude is mid-turn, so it renders with the &quot;working&quot; prefix.
+#
+# State lives in ~/.claude/tab-state/ - NOT /tmp. macOS purges /tmp files not accessed
+# in ~3 days and on every reboot, which silently killed the hooks for long-lived tabs.
+# Keyed-by-pty state is meaningless across reboots (ttysNNN numbers are recycled), so a
+# boot guard wipes stale entries once per boot instead.
+
+STATE_DIR=&quot;$HOME/.claude/tab-state&quot;
+mkdir -p &quot;$STATE_DIR&quot;
+
+# boot guard: on the first run after a reboot, clear old pty-keyed state so a recycled
+# ttysNNN doesn&#x27;t inherit a dead session&#x27;s name. These files are regenerable runtime
+# state written only by this script - safe to remove.
+boot=$(sysctl -n kern.boottime 2&gt;/dev/null | sed &#x27;s/.*sec = \([0-9][0-9]*\).*/\1/&#x27;)
+if [ -n &quot;$boot&quot; ] &amp;&amp; [ &quot;$(cat &quot;$STATE_DIR/boot-id&quot; 2&gt;/dev/null)&quot; != &quot;$boot&quot; ]; then
+  rm -f &quot;$STATE_DIR&quot;/*.name &quot;$STATE_DIR&quot;/*.state
+  printf &#x27;%s&#x27; &quot;$boot&quot; &gt; &quot;$STATE_DIR/boot-id&quot;
+fi
 
 title=&quot;$*&quot;
 if [ -z &quot;$title&quot; ]; then
@@ -162,8 +179,8 @@ fi
 
 # persist the base name keyed by the pty device so the status hooks can read it
 key=$(printf &#x27;%s&#x27; &quot;$dev&quot; | tr -c &#x27;A-Za-z0-9&#x27; &#x27;_&#x27;)
-printf &#x27;%s&#x27; &quot;$title&quot; &gt; &quot;/tmp/.claudetab.$key.name&quot;
-printf &#x27;working&#x27; &gt; &quot;/tmp/.claudetab.$key.state&quot;
+printf &#x27;%s&#x27; &quot;$title&quot; &gt; &quot;$STATE_DIR/$key.name&quot;
+printf &#x27;working&#x27; &gt; &quot;$STATE_DIR/$key.state&quot;
 
 # render now with the working prefix (set-title runs while Claude is working)
 printf &#x27;\033]0;%s %s\007&#x27; &quot;⏳&quot; &quot;$title&quot; &gt; &quot;$dev&quot;
@@ -174,11 +191,25 @@ echo &quot;tab renamed to: $title  (via $dev)&quot;
 
 ```bash
 #!/bin/bash
-# tab-state.sh &lt;working|done&gt; - repaint THIS Cursor tab&#x27;s title with a status prefix,
+# tab-state.sh &lt;working|done|end&gt; - repaint THIS Cursor tab&#x27;s title with a status prefix,
 # keeping the base name set by set-title.sh. Called by the UserPromptSubmit (working)
-# and Stop (done) hooks. Silent and best-effort: any problem just exits 0.
+# and Stop (done) hooks, and optionally by a session-end command (end). Silent and
+# best-effort: any problem just exits 0.
+#
+# State lives in ~/.claude/tab-state/ (not /tmp - see set-title.sh for why).
 
 state=&quot;$1&quot;
+
+STATE_DIR=&quot;$HOME/.claude/tab-state&quot;
+mkdir -p &quot;$STATE_DIR&quot; 2&gt;/dev/null
+
+# boot guard: pty-keyed state doesn&#x27;t survive a reboot (ttysNNN numbers are recycled).
+# First hook fire after a reboot clears the old entries. Regenerable runtime state only.
+boot=$(sysctl -n kern.boottime 2&gt;/dev/null | sed &#x27;s/.*sec = \([0-9][0-9]*\).*/\1/&#x27;)
+if [ -n &quot;$boot&quot; ] &amp;&amp; [ &quot;$(cat &quot;$STATE_DIR/boot-id&quot; 2&gt;/dev/null)&quot; != &quot;$boot&quot; ]; then
+  rm -f &quot;$STATE_DIR&quot;/*.name &quot;$STATE_DIR&quot;/*.state
+  printf &#x27;%s&#x27; &quot;$boot&quot; &gt; &quot;$STATE_DIR/boot-id&quot;
+fi
 
 # resolve the owning pty by walking the parent process tree for the first ttysNNN
 pid=$$; dev=&quot;&quot;
@@ -191,15 +222,20 @@ done
 [ -w &quot;$dev&quot; ] || exit 0
 
 key=$(printf &#x27;%s&#x27; &quot;$dev&quot; | tr -c &#x27;A-Za-z0-9&#x27; &#x27;_&#x27;)
-namefile=&quot;/tmp/.claudetab.$key.name&quot;
+namefile=&quot;$STATE_DIR/$key.name&quot;
 [ -f &quot;$namefile&quot; ] || exit 0          # no base name yet -&gt; nothing to prefix
 base=$(cat &quot;$namefile&quot;)
 [ -z &quot;$base&quot; ] &amp;&amp; exit 0
 
 case &quot;$state&quot; in
-  working) prefix=&quot;⏳&quot;; printf &#x27;working&#x27; &gt; &quot;/tmp/.claudetab.$key.state&quot;;;
-  done)    prefix=&quot;🔵&quot;; printf &#x27;done&#x27;    &gt; &quot;/tmp/.claudetab.$key.state&quot;;;
-  end)     prefix=&quot;⚫&quot;; printf &#x27;end&#x27;     &gt; &quot;/tmp/.claudetab.$key.state&quot;;;
+  working) prefix=&quot;⏳&quot;; printf &#x27;working&#x27; &gt; &quot;$STATE_DIR/$key.state&quot;;;
+  done)
+    # The Stop hook fires &#x27;done&#x27; after EVERY turn - including the turn that set &#x27;end&#x27;.
+    # Without this guard it would clobber ⚫ back to 🔵 immediately. Never downgrade an
+    # ended tab; ⚫ stays until the next user message (working).
+    [ &quot;$(cat &quot;$STATE_DIR/$key.state&quot; 2&gt;/dev/null)&quot; = &quot;end&quot; ] &amp;&amp; exit 0
+    prefix=&quot;🔵&quot;; printf &#x27;done&#x27; &gt; &quot;$STATE_DIR/$key.state&quot;;;
+  end)     prefix=&quot;⚫&quot;; printf &#x27;end&#x27;     &gt; &quot;$STATE_DIR/$key.state&quot;;;
   *) exit 0;;
 esac
 
@@ -305,16 +341,25 @@ And create `~/.cursor/extensions/justin.cursor-tab-status-0.0.1/extension.js` wi
 // Cursor Tab Status (Claude)
 // When you focus/open a terminal tab whose Claude output is &quot;done/unread&quot; (blue dot),
 // mark it read with a checkmark prefix to mean &quot;you&#x27;ve seen it&quot;.
-// Coordinates with ~/.claude/skills/rename/*.sh via /tmp/.claudetab.&lt;dev&gt;.{name,state}.
+// Coordinates with ~/.claude/skills/rename/*.sh via ~/.claude/tab-state/&lt;dev&gt;.{name,state}.
+// (State lives outside /tmp: macOS purges /tmp after ~3 days idle + on reboot,
+// which silently kills long-lived tabs.)
 
 const vscode = require(&#x27;vscode&#x27;);
 const fs = require(&#x27;fs&#x27;);
+const os = require(&#x27;os&#x27;);
+const path = require(&#x27;path&#x27;);
 const cp = require(&#x27;child_process&#x27;);
 
-// macOS: /tmp is a symlink to /private/tmp. fs.watch on the symlink is flaky,
-// so resolve the real path for both watching and file paths.
-let TMP = &#x27;/tmp&#x27;;
-try { TMP = fs.realpathSync(&#x27;/tmp&#x27;); } catch (e) { /* keep /tmp */ }
+const STATE_DIR = path.join(os.homedir(), &#x27;.claude&#x27;, &#x27;tab-state&#x27;);
+try { fs.mkdirSync(STATE_DIR, { recursive: true }); } catch (e) { /* ignore */ }
+
+const HEARTBEAT = path.join(STATE_DIR, &#x27;ext.alive&#x27;);
+function beat() {
+  // refreshed on every poll tick (not just activation), so a stale/missing
+  // heartbeat reliably means &quot;extension not running&quot;, not &quot;file got cleaned up&quot;
+  try { fs.writeFileSync(HEARTBEAT, String(Date.now())); } catch (e) { /* ignore */ }
+}
 
 function devKey(dev) {
   // must match the bash:  tr -c &#x27;A-Za-z0-9&#x27; &#x27;_&#x27;
@@ -331,8 +376,8 @@ function ttyForPid(pid) {
 
 function markRead(dev) {
   const key = devKey(dev);
-  const statefile = `${TMP}/.claudetab.${key}.state`;
-  const namefile = `${TMP}/.claudetab.${key}.name`;
+  const statefile = path.join(STATE_DIR, `${key}.state`);
+  const namefile = path.join(STATE_DIR, `${key}.name`);
   let state;
   try { state = fs.readFileSync(statefile, &#x27;utf8&#x27;).trim(); } catch (e) { return; }
   if (state !== &#x27;done&#x27;) return;            // only clear an unread/done tab
@@ -355,8 +400,7 @@ async function checkActive(terminal) {
 }
 
 function activate(context) {
-  // activation heartbeat so we can confirm the extension actually loaded
-  try { fs.writeFileSync(`${TMP}/.claudetab-ext.alive`, String(Date.now())); } catch (e) { /* ignore */ }
+  beat();
 
   // you clicked into / switched to a terminal tab
   context.subscriptions.push(
@@ -371,17 +415,19 @@ function activate(context) {
   // &quot;finished while you were already looking at it&quot;: watch the state files; if one
   // flips to done while this window is focused, clear the active terminal&#x27;s marker
   try {
-    const watcher = fs.watch(TMP, (event, filename) =&gt; {
+    const watcher = fs.watch(STATE_DIR, (event, filename) =&gt; {
       if (!filename) return;
-      if (!filename.startsWith(&#x27;.claudetab.&#x27;) || !filename.endsWith(&#x27;.state&#x27;)) return;
+      if (!filename.endsWith(&#x27;.state&#x27;)) return;
       if (!vscode.window.state.focused) return;
       checkActive(vscode.window.activeTerminal);
     });
     context.subscriptions.push({ dispose: () =&gt; watcher.close() });
   } catch (e) { /* ignore */ }
-  // polling fallback: fs.watch can miss file modifies on macOS, so every 1.5s,
-  // if this window is focused, re-check the active terminal. Cheap (one ps + 2 reads).
+  // polling fallback: fs.watch can miss file modifies on macOS, so every 1.5s
+  // refresh the heartbeat and, if this window is focused, re-check the active
+  // terminal. Cheap (one tiny write + one ps + 2 reads).
   const poll = setInterval(() =&gt; {
+    beat();
     if (vscode.window.state.focused) checkActive(vscode.window.activeTerminal);
   }, 1500);
   context.subscriptions.push({ dispose: () =&gt; clearInterval(poll) });
@@ -395,6 +441,8 @@ module.exports = { activate, deactivate };
 ```
 
 Cursor auto-registers an extension folder on the next window reload, so just creating that folder is usually enough. If the ✅ dot never appears after reloading, add an entry for it to `~/.cursor/extensions/extensions.json` (an array of extension entries) keyed by `identifier.id` &quot;justin.cursor-tab-status&quot;, and dedupe so it appears only once.
+
+Liveness check: the extension refreshes a heartbeat file at `~/.claude/tab-state/ext.alive` every ~1.5 seconds while running. If that file is missing or stale, the extension is not loaded - reload the window and check again.
 
 ### STEP 8 - Auto-naming rule
 
@@ -426,7 +474,7 @@ Quick test after that: send any message in a tab. While Claude works the tab sho
 
 Recent Claude Code versions run Bash tool commands inside an OS sandbox by default, and
 the sandbox breaks set-title.sh three separate ways: `ps` is blocked (so the parent-tree
-pty walk finds nothing), /dev/ttysNNN is not write-allowed, and /tmp/.claudetab.* is
+pty walk finds nothing), /dev/ttysNNN is not write-allowed, and ~/.claude/tab-state/ is
 outside the write allowlist. The hooks keep working (hooks run outside the tool sandbox),
 but without a name file from set-title.sh they no-op - so new tabs never get named or
 dotted.
