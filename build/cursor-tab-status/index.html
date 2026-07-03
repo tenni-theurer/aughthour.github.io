@@ -421,6 +421,34 @@ flips it back to ⏳. Skip this step if you don&#x27;t use a session-end command
 2. In Cursor, open the command palette (Cmd+Shift+P) and run &quot;Developer: Reload Window&quot; (loads the `${sequence}` setting and the read-state extension).
 
 Quick test after that: send any message in a tab. While Claude works the tab shows the ⏳ working dot then the name; when it finishes it shows the 🔵 done dot then the name; click into the tab and it should flip to the ✅ read dot then the name.
+
+### TROUBLESHOOTING - set-title.sh fails with &quot;could not find a writable pty (found: none)&quot;
+
+Recent Claude Code versions run Bash tool commands inside an OS sandbox by default, and
+the sandbox breaks set-title.sh three separate ways: `ps` is blocked (so the parent-tree
+pty walk finds nothing), /dev/ttysNNN is not write-allowed, and /tmp/.claudetab.* is
+outside the write allowlist. The hooks keep working (hooks run outside the tool sandbox),
+but without a name file from set-title.sh they no-op - so new tabs never get named or
+dotted.
+
+Fix: exclude the helper from the sandbox. Merge this into `~/.claude/settings.json`:
+
+```json
+&quot;sandbox&quot;: {
+  &quot;excludedCommands&quot;: [
+    &quot;bash ~/.claude/skills/rename/set-title.sh *&quot;
+  ]
+}
+```
+
+Two gotchas:
+
+- The exclusion matches the exact invocation form, so the script must be called exactly as
+  `bash ~/.claude/skills/rename/set-title.sh &quot;&lt;title&gt;&quot;` - nothing appended after the quoted
+  title. Even a trailing `2&gt;&amp;1` defeats the match and the call runs sandboxed (and fails)
+  again.
+- tab-state.sh needs no exclusion - it is only ever called by hooks, which are already
+  unsandboxed.
 </pre>
         </div>
 
