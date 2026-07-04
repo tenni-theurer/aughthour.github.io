@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Team Setup - Aught Hour</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .prompt-container { max-width: 800px; margin: 0 auto; }
+    .intro { color: #94a3b8; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .intro a { color: #2dd4bf; }
+    .intro strong, .post-list strong { color: #e2e8f0; }
+    .section-block { margin-top: 2.75rem; }
+    .section-block h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+    .post-list { color: #94a3b8; line-height: 1.7; margin: 1rem 0; padding-left: 1.2rem; }
+    .post-list li { margin: 0.45rem 0; }
+    .post-list code, .intro code { background: rgba(255,255,255,0.06); color: #cbd5e1; padding: 1px 6px; border-radius: 4px; font-family: 'SF Mono','Fira Code',monospace; font-size: 0.88em; }
+    .caveat { background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.22); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; color: #94a3b8; line-height: 1.65; }
+    .caveat strong { color: #2dd4bf; }
+    .copy-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-bottom: none; border-radius: 8px 8px 0 0; padding: 12px 20px;
+    }
+    .copy-bar span { color: #64748b; font-size: 0.85rem; font-family: 'SF Mono','Fira Code',monospace; }
+    .copy-btn {
+      background: rgba(45,212,191,0.1); color: #2dd4bf;
+      border: 1px solid rgba(45,212,191,0.3); border-radius: 6px;
+      padding: 6px 16px; font-size: 0.85rem; cursor: pointer;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(45,212,191,0.2); }
+    .copy-btn.copied { background: rgba(45,212,191,0.3); color: #fff; }
+    .prompt-block {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0 0 8px 8px; padding: 24px; overflow-x: auto;
+      max-height: 70vh; overflow-y: auto; margin-bottom: 1.5rem;
+    }
+    .prompt-block pre {
+      white-space: pre-wrap; word-wrap: break-word;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.85rem; line-height: 1.6; color: #cbd5e1; margin: 0; tab-size: 2;
+    }
+    .related { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .related a { color: #2dd4bf; text-decoration: none; border-bottom: 1px solid transparent; }
+    .related a:hover { border-bottom-color: #2dd4bf; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="/" class="logo"><span class="logo-dot"><img src="/images/aughthour-logo-150x150.png" alt=""></span>Aught Hour</a>
+        <ul class="nav-links">
+          <li><a href="/#story">Story</a></li>
+          <li><a href="/#work">The Work</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#proof">Experience</a></li>
+          <li><a href="/talks/">Talks</a></li>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/build/">Build</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section-alt" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="container">
+      <div class="prompt-container">
+        <h2 class="heavy">AI Team Setup</h2>
+        <div class="intro">
+          <p>One prompt that builds you a complete <strong>AI team</strong> in <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank">Claude Code</a>: persistent, role-based AI managers that work on your project in parallel, message each other, and report to you through named terminal tabs - all coordinated by a <strong>Chief of Staff</strong> that serves as your single point of contact.</p>
+          <p>Paste it into a fresh session. It interviews you first - your project, the roles, your guardrails, what already runs on your machine - then builds everything and proves it works end-to-end before handing over.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>The operating model</h3>
+          <ul class="post-list">
+            <li><strong>Managers own lanes.</strong> Each role has a charter it edits freely and territory it never touches. <strong>Line managers</strong> do work; <strong>analysts</strong> (QA, analytics) are read-only - they detect and report, never fix.</li>
+            <li><strong>Each manager is one persona in two halves:</strong> a headless background worker (the hands - does the work automatically) and a live terminal tab (the voice - what you talk to and hear). The tab speaks in first person about the worker's output.</li>
+            <li><strong>The Chief of Staff holds no lane.</strong> It plans, routes, reconciles, and approves routine work under authority you delegate - but it dispatches rather than doing managers' work itself, and it attributes every relayed answer to the manager who gave it.</li>
+            <li><strong>You are the principal.</strong> Every category of action lands in a tier - auto, act-then-report, gated, or never - and new kinds of action start gated until they earn a promotion. Taste, money, and anything public or irreversible stay yours alone.</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>What it builds</h3>
+          <ul class="post-list">
+            <li>An <strong>org charter</strong> - mission, responsibility matrix, action-tier table, and a status board every AI reads first and updates every run.</li>
+            <li><strong>Role briefs</strong> for each manager and the Chief of Staff, with red zones and guardrails baked in verbatim.</li>
+            <li>A <strong>file-based message bus</strong> - inboxes, outboxes, heartbeats, and peer direct-line threads. The hard rule: everything a manager produces lands in full in its own outbox, because the outbox is what its tab voices to you.</li>
+            <li>A <strong>dispatcher</strong> on launchd/cron that launches managers headlessly, in parallel, whenever their inboxes hold pending work.</li>
+            <li>The <strong>tab layer</strong> - a launcher, mirror-tab boot prompts, and status-icon hooks, so each manager has a named tab that lights up while working and relays results in first person.</li>
+            <li>An <strong>acceptance-test pass</strong> - six end-to-end checks, including a regression check that everything that existed on your machine before the build still works.</li>
+          </ul>
+        </div>
+
+        <div class="caveat">
+          <strong>Requirements and cost.</strong> Claude Code CLI on macOS or Linux, a terminal that honors OSC title sequences (Cursor/VS Code integrated terminal, iTerm2), and launchd or cron for scheduling. Every dispatched task is a full headless Claude session, so the interview makes you pick a dispatch interval deliberately. The prompt is built to <em>integrate, never replace</em>: it inventories your existing hooks, scheduled jobs, and sandbox policy first, and merges into them.
+        </div>
+
+        <div class="section-block">
+          <h3>The prompt</h3>
+          <p class="intro" style="margin-bottom: 1rem;">Copy this and paste it into a fresh Claude Code session. It interviews you, then builds and tests the whole system.</p>
+          <div class="copy-bar">
+            <span>ai-team-setup.md</span>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy to clipboard</button>
+          </div>
+          <div class="prompt-block"><pre id="prompt-text">You are going to build me a complete **AI team**: a set of persistent, role-based AI managers that work on my project(s) in parallel, communicate with each other, report to me through named terminal tabs, and are coordinated by a single **Chief of Staff** that serves as my sole point of contact. Build it exactly to this specification, adapting names and paths to my interview answers.
+
+## Phase 1 - Interview me first (build nothing yet)
+
+Cover one topic at a time and wait for my answer before moving on.
+
+1. **Scope and mission.** What project(s) will this team run? One team = one mission. If I have a monorepo with multiple projects, each project can get its own team, or one team can carry more managers - help me decide based on whether the projects serve a single goal. For each team, collect: the project name, its root directory, and a one-sentence mission statement that defines &quot;done&quot; precisely (e.g. &quot;renders correctly on the local dev server, not the public deploy&quot;).
+
+2. **The managers.** What roles staff the team? For each manager, collect: a title; its charter (the files/areas it may edit freely); its off-limits list (other managers&#x27; territory); and its type - **line manager** (does work: edits, builds, ships) or **analyst** (read-only: QA, analytics - detects and reports, never fixes). If I&#x27;m unsure, propose a starter org: an engineering/design manager, a content manager, a growth manager, an analytics analyst, and a QA analyst. Assign each a short lowercase one-word slug.
+
+3. **Specialists.** Should any manager have a specialist under them (an individual contributor for a narrow sub-domain)? Strict chain of command: a specialist reports up through its manager, never directly to the Chief of Staff, and all traffic - even Chief of Staff pings - is answered through the manager. Ask which roles, if any, warrant one.
+
+4. **My authority.** What must always escalate to me and never be decided by any AI? Default escalation list (confirm or edit): matters of taste and creative direction; anything that costs money or touches my personal accounts; anything outward-facing, public, or irreversible (posting, emailing, deploying). Then set the delegation model as **tiers, not a yes/no**. Every category of action lands in one: **auto** (do it silently), **act-then-report** (do it, tell me after), **gated** (propose, wait for approval), **never** (mine alone - the escalation list). New kinds of action start at gated; I can promote a category to act-then-report or auto once it has a track record. Record the tier assignments in the charter (2b) so promotion is a one-line edit, not a rebuild.
+
+5. **Red zones.** Separate from inter-manager lanes: what on this machine may NO role ever read, edit, or quote - regardless of whose lane it is? Prompt me for the usual suspects: credential and secret files (.env, keys, tokens), directories containing financial or personal data, anything holding PII, and any files another process owns. Red zones are absolute, they override every charter, and they get written into every brief and the dispatcher prompt verbatim.
+
+6. **Human collaborators.** Do other PEOPLE commit to any of these repos, or read files inside them? If yes: the team pulls before every work cycle, never auto-merges into a shared repo (shipping there is at minimum act-then-report, and gated by default), and the org charter (2b) lives OUTSIDE the shared repo entirely - teammates should never encounter the team&#x27;s internal plumbing, gitignored or not.
+
+7. **Names.** My name (so the team addresses me properly - internally I am &quot;the principal&quot;) and a short system prefix (e.g. the project&#x27;s initials) used in file and script names.
+
+8. **Environment and existing automation.** Confirm: macOS or Linux; terminal app (the tab-icon feature requires a terminal that honors OSC title sequences - the Cursor/VS Code integrated terminal, iTerm2, etc.); whether launchd (macOS) or cron/systemd (Linux) is acceptable for background scheduling; where background runtime files may live; and the dispatch interval (default every 60 seconds; warn me that each dispatch of a pending task is a full headless Claude session, so a short interval on a busy inbox has real cost). Then INVENTORY what already exists before designing anything on top of it: existing hooks in `~/.claude/settings.json` (especially anything already painting tab titles or status), existing scheduled jobs (launchd/cron), any sandbox or permission policy restricting where commands may write, and any existing audit/monitoring system for autonomous jobs. The rule for all of it: **integrate, never replace** - new hooks merge into existing hook arrays, new scheduled jobs register with any existing job monitor, and if a tab-title system already exists the team adopts its conventions instead of installing a competing one. Known constraint: headless `claude -p` runs may be write-gated inside `~/.claude/` - place the message bus OUTSIDE it (e.g. `~/&lt;prefix&gt;-bus/`) and pass `--add-dir` for any extra directory the headless runs must write to. Verify early (before building the full system) that a headless run can actually write to the bus location - sandbox policies can silently block it.
+
+Close the interview with a one-screen summary of the planned org (teams, roles, charters, action tiers, red zones, file layout, and what existing automation is being integrated with) and get my explicit confirmation before building anything.
+
+## Phase 2 - Build (after I confirm)
+
+### 2a. The operating model (write it into every artifact)
+
+- **The mission is the unit of organization.** One team, one mission; every role exists to advance it.
+- **Managers own lanes.** Each manager has a charter it works in freely and territory it never touches. Different jobs, one shared goal.
+- **Specialists report through their manager.** The manager is the boss; the Chief of Staff is the boss&#x27;s boss; all communication routes through the manager.
+- **The Chief of Staff holds no lane.** It coordinates: plans, routes, reconciles, approves routine work under delegated authority, and is the principal&#x27;s single point of contact. **It dispatches - it does not do managers&#x27; work itself**, and it does not answer questions that belong to a manager&#x27;s expertise; it routes the question to the expert and relays the answer with attribution. It performs work directly only when no manager owns that domain.
+- **Each manager is one persona in two halves:** a headless **background worker** (the hands - does the work automatically) and a live **terminal tab** (the voice - what the principal talks to and hears). Never present them as separate agents. Tabs speak in first person about the worker&#x27;s output (&quot;I shipped...&quot;, never &quot;the background did...&quot;).
+
+### 2b. The org charter - `COORDINATION.md` (one per team; placement rules at the end of this section)
+
+The single source of truth every AI reads first and updates before finishing. Contents:
+
+- The mission (definition of done), the operating model above, and a **responsibility matrix**: one row per manager - role | owns | must never touch - with analysts marked REPORT-ONLY.
+- The **red zones** (interview Q5), verbatim, above the matrix - absolute, overriding every charter.
+- The **action-tier table** (interview Q4): each category of action mapped to auto / act-then-report / gated / never, so promoting a category later is a one-line edit.
+- **Global rules**: the only build target; how work ships (e.g. feature branch -&gt; PR -&gt; merge per the action tier for that repo); never clobber another AI&#x27;s work (base on latest main, no resets over others&#x27; commits); in repos where humans commit, pull before every work cycle and never auto-merge; the principal owns whatever substance they have claimed; update the charter every run.
+- **Approval routing**: managers propose -&gt; the Chief of Staff approves per the action-tier table and reports afterward; never-tier items always go to the principal.
+- **Cross-functional coordination**: flag impacts on other lanes early; never edit another lane; hand off via direct lines (2f); resolve conflicts through the Chief of Staff. Notes must be self-contained - everything is async, so assume the reader has no other context.
+- A **status board** (one row per manager, updated every run) and a **messages** section (dated notes between roles, deleted once handled).
+- Placement: if the repo is private and solo, keep the charter at the team root and gitignore it if there is a remote. If humans collaborate in the repo, the charter lives outside it (e.g. in the bus directory) - never committed, never visible to teammates.
+
+### 2c. Role briefs - `~/.claude/agents/&lt;prefix&gt;-&lt;slug&gt;.md` (one per manager, plus the Chief of Staff)
+
+Standard Claude Code agent format (frontmatter: name, description, tools). Every brief carries: the role&#x27;s place in the org; the standing order &quot;on every invocation: read the charter first, then your direct-line threads, then your inbox&quot;; the **red zones, verbatim, before the lane definition** (they are absolute and override the lane); the lane definition (owns / never touches); for analysts, &quot;DETECT AND REPORT ONLY - never edit, never open PRs,&quot; stated twice; the action-tier table as hard guardrails; the communication rules (2f); and, for specialist briefs, the chain-of-command section. The Chief of Staff&#x27;s brief additionally carries: the routing rule (dispatch anything a manager owns; do only unowned work yourself; route domain questions to the expert and attribute the answer), its approval authority per the action-tier table, and the dispatch mechanism (2e).
+
+### 2d. The message bus - `~/&lt;prefix&gt;-bus/` (outside `~/.claude` - see the write-gate note)
+
+Per manager: `&lt;slug&gt;.inbox.md` (pending tasks as `- [ ]` checklist lines, flipped to `- [x]` when done), `&lt;slug&gt;.outbox.md` (dated, full-text results - the manager&#x27;s voice), `&lt;slug&gt;.status` (heartbeat timestamp), and `&lt;slug&gt;.tab.md` (the Chief of Staff&#x27;s instruction channel to that manager&#x27;s tab), plus shared `&lt;a&gt;-&lt;b&gt;.md` thread files for peer direct lines (participant slugs sorted, so both directions share one file).
+
+**The outbox rule (hard rule, everywhere):** everything a manager produces - results, answers, peer messages - lands IN FULL in its own outbox. The outbox feeds the tab; anything not in the outbox is invisible to the principal.
+
+### 2e. The automation scripts - `~/.claude/scripts/&lt;prefix&gt;-auto/` (bash; see portability notes)
+
+Write all nine, `chmod +x` them, and test each one before moving on.
+
+1. **`send.sh &lt;manager&gt; &quot;&lt;task&gt;&quot;`** - append a dated `- [ ]` task line to the manager&#x27;s inbox.
+2. **`read.sh [manager]`** - show inbox/outbox/heartbeat for one or all managers.
+3. **`line.sh &lt;from&gt; &lt;to&gt; &quot;&lt;msg&gt;&quot;`** - peer direct line. Does three things: appends to the shared thread file (creating it with a header if new); appends a `- [ ]` wake line to the recipient&#x27;s inbox (a thread note alone wakes nobody); and appends a copy to the SENDER&#x27;s outbox (the outbox rule - so the sender&#x27;s tab voices it).
+4. **`dispatcher.sh`** - the heartbeat of the whole system. Every run: for each manager, write a heartbeat to `&lt;slug&gt;.status`; if its inbox holds a pending `- [ ]`, launch that manager headlessly, in parallel with the others (background each launch, then `wait`): `claude -p &quot;&lt;prompt&gt;&quot; --permission-mode acceptEdits --add-dir &lt;bus&gt; [--add-dir extras] &gt;&gt; &lt;slug&gt;.runlog 2&gt;&amp;1`. The prompt: &quot;You are the &#x27;&lt;slug&gt;&#x27; manager, triggered automatically (no human watching - be careful and conservative). FIRST read your brief at &lt;brief-path&gt; and the charter at &lt;charter-path&gt;. RED ZONES: &lt;red zones, verbatim&gt; - never read, edit, or quote these, regardless of the task. For EACH &#x27;- [ ]&#x27; task in &lt;inbox&gt;: do it strictly within your lane, append a full dated result to &lt;outbox&gt;, flip the task to &#x27;- [x]&#x27;. PEER LINES: message another manager with line.sh; read threads bearing your name; genuine multi-turn follow-ups are allowed, max ~3 rounds; no acks/thanks ping-pong. Everything you say must also appear in your own outbox. GUARDRAILS: act only within your action tiers; for anything gated or above, write &#x27;NEEDS &lt;principal&gt;: ...&#x27; instead of acting; in repos humans commit to, pull first and never merge. Analysts never edit files. Other managers may be running concurrently - work only in your own files/worktree.&quot; Guard with a PID lock file so runs never overlap; schedule via launchd/cron at the interval confirmed in the interview (default **60 seconds**); if the machine already has a job monitor or an audit ledger for autonomous work, register the dispatcher with it so team runs are watched and logged like every other scheduled job.
+5. **`watch-inbox.sh &lt;manager&gt;`** - poll-block (sleep 5) until the inbox holds a pending `- [ ]`, print it, exit 0. For tabs that should DO work on arrival.
+6. **`watch-outbox.sh &lt;manager&gt;`** - baseline the byte sizes of `&lt;slug&gt;.outbox.md` AND `&lt;slug&gt;.tab.md` at arm time; poll-block until either grows; print ONLY the new bytes, labeled by source (OUTBOX UPDATE = relay in full / TAB INSTRUCTION = obey, don&#x27;t relay); exit 0. This is the mirror-tab watcher.
+7. **`tell-tab.sh &lt;manager&gt; &quot;&lt;instruction&gt;&quot;`** - append an `@TAB` directive to `&lt;slug&gt;.tab.md`. This is the Chief of Staff&#x27;s direct line to a live tab (correct its behavior, re-point it, have it say something) - so the principal never has to paste corrections into tabs by hand. Caveat: a tab only sees @TAB content queued after its current watcher armed; if a tab is sitting on a stale watcher, first make its outbox grow (send a trivial ping via the inbox), then send the @TAB.
+8. **`tabprompt.sh &lt;manager&gt;`** - prints the standard mirror-tab boot prompt (2g) for a manager, so every tab is armed identically: `&lt;tab-launcher&gt; &quot;Growth Manager&quot; &quot;$(bash .../tabprompt.sh growth)&quot;`.
+9. **`watch-team.sh`** - the Chief of Staff&#x27;s watcher: baseline ALL manager outboxes, block until any grows, print which manager plus only the new bytes, exit. The Chief of Staff arms it in the background at session start and re-arms after each relay - its tab becomes a live feed of the whole team.
+
+**Portability (hard-won):** macOS ships bash 3.2 - no associative arrays (`declare -A` fails); use `eval &quot;base_$b=...&quot;` for per-manager variables. Watchers are armed via the harness&#x27;s run-in-background facility (which re-invokes the tab&#x27;s Claude when the command exits) - NOT a shell `&amp;`. Poll with `sleep 5`; a blocked idle tab costs nothing.
+
+### 2f. Communication rules (bake into the briefs, the dispatcher prompt, and the charter)
+
+- **Peer direct lines are org-wide**: any manager may message any other for real hand-offs, factual questions, or cross-lane heads-ups. Genuine back-and-forth is allowed - follow-ups that respond to what the other actually said - batched into ONE message per round, capped at ~3 rounds, then escalated to the Chief of Staff. Never pure acks or thanks (no ping-pong). Direct lines never bypass the approval rules.
+- **Chain of command for specialists**: all specialist traffic routes through its manager - including replies to Chief of Staff pings. Sole exception: genuinely time-sensitive and the manager is unavailable.
+- **The Chief of Staff converses adaptively** when gathering information: ask -&gt; read -&gt; follow up on the interesting or unclear parts -&gt; stop when rounds stop adding value (default 2-3 rounds per manager; more when the principal says &quot;dig deep&quot;). Attribute every relayed answer to the manager who gave it.
+- **All-hands roundtables** (optional, principal-triggered): the Chief of Staff sends every manager one open prompt, lets them read each other&#x27;s outboxes and cross-talk freely on the direct lines, moderates, and synthesizes - attributed - at the end. Round caps relax only when the principal explicitly says so.
+
+### 2g. The tab layer (the part the principal actually sees)
+
+- **Status icons via hooks** in `~/.claude/settings.json`. FIRST re-read the current file: if hooks already exist for any of these events, MERGE - append new entries to the existing hook arrays and leave every existing hook intact; and if an existing hook already paints tab titles or status icons, adopt its icon conventions and name-resolution scheme rather than installing a competing scheme (two painters fighting over one title is worse than either alone). The target behavior: SessionStart/Stop paint 🟢 ready; UserPromptSubmit/PreToolUse paint 🔵 working; Notification paints 🟡 - but ONLY for permission/approval prompts: parse the hook JSON&#x27;s `message` field and exit without painting when it matches `*waiting for*` (the idle &quot;waiting for your input&quot; nudge must NOT go yellow). The paint script writes `&lt;icon&gt; &lt;name&gt;` via OSC to the tab&#x27;s tty (prefer a `$TAB_TTY` captured at launch; otherwise walk the process tree), resolving the name from a per-session name file -&gt; `$TAB_NAME` env -&gt; cwd basename. Emit `{&quot;terminalSequence&quot;: ...}` on stdout as the official fallback channel. Best-effort, always exit 0.
+- **`&lt;prefix&gt;tab` launcher** in `~/.local/bin`: `&lt;prefix&gt;tab &quot;&lt;Name&gt;&quot; [claude args...]` exports `TAB_NAME`, captures `TAB_TTY`, paints the initial title, then `exec claude &quot;$@&quot;`. Warn the principal: in Cursor/VS Code, right-click -&gt; Rename permanently locks the tab title and blocks the icons - names must only ever be set via the launcher/script.
+- **Mirror-tab boot prompt** (what `tabprompt.sh` prints): &quot;You ARE the &lt;Role&gt; manager - one persona in two halves; the background worker is your hands, you are its voice. Read your brief and the charter silently, catch the principal up in first person on the latest outbox entry, then run watch-outbox.sh in the BACKGROUND. On OUTBOX UPDATE, relay the new content to the principal IN FULL, in first person (six points in = six points out - never a summary, never &#x27;see the outbox&#x27;). On TAB INSTRUCTION, obey it and do not relay it. Re-arm the watcher after each wake. ALL plumbing (the watcher, re-arming, the outbox, the worker&#x27;s existence) is invisible - never mention or narrate it; when idle, say nothing.&quot;
+- Hand the principal a ready-to-paste boot line per manager, plus one for the Chief of Staff (its boot = read the charter and briefs, arm watch-team.sh, act per its brief).
+
+### 2h. Acceptance tests (run ALL before handing over)
+
+1. `send.sh` a hello-task to one manager -&gt; kick the dispatcher manually -&gt; the full-text result lands in its outbox -&gt; its mirror tab voices it.
+2. `line.sh` A-&gt;B -&gt; the message appears in the thread file, in B&#x27;s inbox (wake line), AND in A&#x27;s outbox.
+3. `tell-tab.sh` to one tab -&gt; the tab obeys without relaying the instruction as work.
+4. The status icons cycle through a full work cycle, and an idle &quot;waiting for input&quot; notification does NOT paint yellow.
+5. One mini-roundtable (two managers, one question each) proves cross-talk works.
+6. Regression check: everything that existed before the build still works - pre-existing hooks fire, pre-existing scheduled jobs are untouched, and no existing settings were overwritten.
+
+Report each test&#x27;s result plainly. Fix anything that fails before declaring done.
+
+### 2i. Persistence
+
+Save the system&#x27;s load-bearing facts to your auto-memory (one manager = worker + tab; the outbox rule; dispatch-don&#x27;t-do; the chain of command; the red zones; where the action-tier table lives; the script paths) so every future session inherits them. Finish by giving me the exact tab-boot lines to keep somewhere handy.
+
+Build step by step, test as you go, and keep me posted in plain language - I&#x27;m the principal this team works for.</pre></div>
+        </div>
+
+        <div class="section-block">
+          <h3>What you get</h3>
+          <ul class="post-list">
+            <li><strong>A staff you can brief and walk away from.</strong> Drop a task in any manager's inbox; the work happens in the background and the result is voiced, in full, in that manager's tab.</li>
+            <li><strong>One point of contact.</strong> The Chief of Staff's tab is a live feed of the whole team - it routes questions to the right expert and relays answers with attribution.</li>
+            <li><strong>Real hand-offs between roles.</strong> Managers message each other on direct lines with round caps, so cross-lane work coordinates itself without you playing courier.</li>
+            <li><strong>Guardrails by construction.</strong> Red zones no role may ever touch, analysts that physically can't edit, action tiers with a promotion path, and repos shared with humans that are never auto-merged.</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>Make it yours</h3>
+          <ul class="post-list">
+            <li><strong>Start small:</strong> one line manager plus one read-only analyst is a real team. Add roles when the lanes are proven.</li>
+            <li><strong>Promote deliberately:</strong> keep new action categories gated until they have a track record, then move them up a tier with a one-line charter edit.</li>
+            <li><strong>Run a roundtable:</strong> when a question spans lanes, have the Chief of Staff open the floor - every manager answers, cross-talks, and the synthesis comes back attributed.</li>
+          </ul>
+        </div>
+
+        <div class="related">
+          <p style="color: #64748b; font-size: 0.9rem;">
+            Related: <a href="/build/co-builder-bootstrap/">Co-Builder Bootstrap</a> - the persistent-memory system for a single session, and
+            <a href="/build/cursor-tab-status/">Cursor Tab Status</a> - the tab status-icon pattern this team's tab layer grew out of.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#" class="footer-home">Back to Top</a>
+      <nav class="footer-links">
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-meta">
+        &copy; <span id="year"></span> Aught Hour LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function copyBlock(btn) {
+      const block = btn.closest('.copy-bar').nextElementSibling;
+      const text = block.querySelector('pre').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy to clipboard'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
