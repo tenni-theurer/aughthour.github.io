@@ -104,8 +104,8 @@
 
         <div class="section-block">
           <h3>The foot pedal (voice)</h3>
-          <p class="intro">I dictate a lot, so a <strong>USB foot pedal</strong> is my push-to-talk button: hold it to record, release to send, hands never leave the keyboard. It rides the same USB uplink as the keyboard and mouse, so it switches with the KVM like everything else.</p>
-          <p class="intro">Configured through the pedal's own firmware plus a Karabiner-Elements rule: a <strong>hold</strong> sends the dictation tool's push-to-talk key, a quick <strong>tap</strong> sends Enter. The one thing to get right - the key the pedal sends has to match your dictation tool's <em>actual</em> push-to-talk binding, because those tools quietly change their defaults on you.</p>
+          <p class="intro">I dictate a lot, so a <strong>USB foot pedal</strong> is my push-to-talk button: <strong>hold</strong> it to record, release to drop the transcription into the field - then I read what's there, edit if I need to, and a quick <strong>tap</strong> sends it. Nothing goes out until I've reviewed it, and my hands never leave the keyboard. It rides the same USB uplink as the keyboard and mouse, so it switches with the KVM like everything else.</p>
+          <p class="intro">Configured through the pedal's own firmware plus a Karabiner-Elements rule: a <strong>hold</strong> sends the dictation tool's push-to-talk key (record while held, release to stop), and a quick <strong>tap</strong> sends Enter. The one thing to get right - the key the pedal sends has to match your dictation tool's <em>actual</em> push-to-talk binding, because those tools quietly change their defaults on you.</p>
         </div>
 
         <div class="section-block">
@@ -200,7 +200,9 @@ help me use it as a push-to-talk key for my dictation tool:
 - Confirm it enumerates: `system_profiler SPUSBDataType` (find it by name / vendor
   id).
 - Program its firmware, or a Karabiner-Elements rule, so a HOLD sends the
-  push-to-talk key my dictation tool expects and a quick TAP optionally sends Enter.
+  push-to-talk key my dictation tool expects (records while held, release to stop -
+  the text lands in the field for me to review, it does NOT auto-send), and a quick
+  TAP sends Enter once I've reviewed it.
 - Match the key to the tool's ACTUAL push-to-talk binding - check the tool's
   settings, don't assume it's Space; dictation tools quietly migrate their default
   key.
