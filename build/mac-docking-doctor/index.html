@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mac Docking Doctor - Aught Hour</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .prompt-container { max-width: 800px; margin: 0 auto; }
+    .intro { color: #94a3b8; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .intro a { color: #2dd4bf; }
+    .intro strong, .post-list strong { color: #e2e8f0; }
+    .section-block { margin-top: 2.75rem; }
+    .section-block h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+    .post-list { color: #94a3b8; line-height: 1.7; margin: 1rem 0; padding-left: 1.2rem; }
+    .post-list li { margin: 0.45rem 0; }
+    .post-list code, .intro code { background: rgba(255,255,255,0.06); color: #cbd5e1; padding: 1px 6px; border-radius: 4px; font-family: 'SF Mono','Fira Code',monospace; font-size: 0.88em; }
+    .caveat { background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.22); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; color: #94a3b8; line-height: 1.65; }
+    .caveat strong { color: #2dd4bf; }
+    .copy-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-bottom: none; border-radius: 8px 8px 0 0; padding: 12px 20px;
+    }
+    .copy-bar span { color: #64748b; font-size: 0.85rem; font-family: 'SF Mono','Fira Code',monospace; }
+    .copy-btn {
+      background: rgba(45,212,191,0.1); color: #2dd4bf;
+      border: 1px solid rgba(45,212,191,0.3); border-radius: 6px;
+      padding: 6px 16px; font-size: 0.85rem; cursor: pointer;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(45,212,191,0.2); }
+    .copy-btn.copied { background: rgba(45,212,191,0.3); color: #fff; }
+    .prompt-block {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0 0 8px 8px; padding: 24px; overflow-x: auto;
+      max-height: 70vh; overflow-y: auto; margin-bottom: 1.5rem;
+    }
+    .prompt-block pre {
+      white-space: pre-wrap; word-wrap: break-word;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.85rem; line-height: 1.6; color: #cbd5e1; margin: 0; tab-size: 2;
+    }
+    .related { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .related a { color: #2dd4bf; text-decoration: none; border-bottom: 1px solid transparent; }
+    .related a:hover { border-bottom-color: #2dd4bf; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="/" class="logo"><span class="logo-dot"><img src="/images/aughthour-logo-150x150.png" alt=""></span>Aught Hour</a>
+        <ul class="nav-links">
+          <li><a href="/#story">Story</a></li>
+          <li><a href="/#work">The Work</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#proof">Experience</a></li>
+          <li><a href="/talks/">Talks</a></li>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/build/">Build</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section-alt" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="container">
+      <div class="prompt-container">
+        <h2 class="heavy">Mac Docking Doctor</h2>
+        <div class="intro">
+          <p>One prompt that turns your AI assistant into a hands-on docking technician: it plugs a new KVM switch into your Mac correctly, gets both monitors and the mouse working, and sets the laptop up to keep running with the lid closed - then <strong>proves it worked from the sleep logs</strong> instead of leaving you to guess.</p>
+          <p>It works because a capable assistant with shell access can do the one thing a written guide can't: <strong>run the diagnostic, read the result, and verify the fix on your actual machine.</strong></p>
+        </div>
+
+        <div class="section-block">
+          <h3>The problem</h3>
+          <p class="intro">A new KVM looks simple and then isn't. One monitor lights up but not the second. The mouse is plugged in but dead. You close the lid to hand the monitors to another computer and the Mac silently goes to sleep. Every one of these has a specific, non-obvious cause - HDMI carries one display per cable, keyboard and mouse ride a separate USB uplink, and closed-lid operation on Apple Silicon has its own rules that <code>caffeinate</code> quietly fails to satisfy. The fixes are easy once you know them; finding them one forum thread at a time is not.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>What it does</h3>
+          <ul class="post-list">
+            <li><strong>Reads your setup first.</strong> Runs <code>system_profiler</code> and <code>pmset</code> to see how many displays and USB devices the Mac actually detects - before touching anything.</li>
+            <li><strong>Wires the three separate paths.</strong> One HDMI cable per monitor (HDMI has no MST), a separate USB uplink for keyboard and mouse, and a separate charger - because a plain HDMI KVM passes none of those over the others.</li>
+            <li><strong>Fixes closed-lid the reliable way.</strong> Skips the <code>caffeinate</code> dead-end and sets up Amphetamine with its Power Protect helper, which is what actually keeps an Apple Silicon Mac awake lid-closed through a KVM switch.</li>
+            <li><strong>Verifies from the logs.</strong> Takes a baseline timestamp, has you run the real test, then greps <code>pmset -g log</code> for a clamshell-sleep event. Zero entries after the baseline = proven, not hoped.</li>
+          </ul>
+        </div>
+
+        <div class="caveat">
+          <strong>The load-bearing detail.</strong> The verification phase is the whole point. <code>caffeinate</code> looks like it should keep a lid-closed Mac awake - it sets a sleep-prevention assertion and everything - but it only blocks <em>idle</em> sleep, not the lid-close trigger, so it fails silently. The only way to know your setup actually holds is to close the lid, switch away, and check the sleep log. This prompt makes the assistant do exactly that before it tells you you're done.
+        </div>
+
+        <div class="section-block">
+          <h3>The prompt</h3>
+          <p class="intro" style="margin-bottom: 1rem;">Paste this into Claude Code (or any assistant that can run shell commands on your Mac) when you're setting up a KVM or trying to get closed-lid operation working. It's macOS + Apple Silicon specific.</p>
+          <div class="copy-bar">
+            <span>mac-docking-doctor-prompt.md</span>
+            <button class="copy-btn" onclick="copyBlock(this)">Copy to clipboard</button>
+          </div>
+          <div class="prompt-block"><pre id="prompt-text">You are helping me set up a KVM switch so my Mac works the way I want at my
+desk: two external monitors, one shared keyboard and mouse, and the option to
+keep working with the laptop lid closed. You can run shell commands on my Mac -
+use them to diagnose and to VERIFY each step, don't just hand me generic advice.
+Work through the phases below one at a time, and after every change confirm it
+with a command before moving on.
+
+PHASE 1 - See what's actually connected.
+Run `system_profiler SPDisplaysDataType` and tell me how many external displays
+the Mac sees right now (plus the built-in). Run `pmset -g batt` to check whether
+I'm on AC power or battery. Summarize the current state in plain language before
+changing anything.
+
+PHASE 2 - Wire the KVM correctly. A KVM keeps video, USB, and power on SEPARATE
+cables, so walk me through each one and check it:
+- Video: HDMI carries only ONE display per cable (it has no MST), so two monitors
+  means two HDMI cables running from the computer into the KVM. If only one monitor
+  lights up, I am probably missing the second video cable. (Single-cable
+  dual-monitor only works on a USB-C / Thunderbolt KVM via DisplayPort MST - not on
+  a plain HDMI KVM.)
+- Keyboard and mouse: these travel over a SEPARATE USB uplink cable, from the KVM's
+  host / "USB-B in" / upstream port to a USB port on the laptop - NOT over the HDMI
+  cables. If my mouse is dead, check that uplink: run `system_profiler
+  SPUSBDataType`. If the Mac only sees Apple's own internal hubs and no
+  mouse/receiver, the uplink is not connected.
+- Power: a plain HDMI KVM does NOT charge the laptop. I need to plug the laptop's
+  own charger in separately.
+After I fix the wiring, re-run the display and USB checks and confirm both monitors
+and the mouse now show up.
+
+PHASE 3 - Closed-lid (clamshell) operation. macOS runs with the lid closed only
+when ALL of these are true: on AC power, an external display connected, and an
+external keyboard/mouse connected. If I switch the KVM to another computer while my
+lid is closed, this Mac loses its display and goes to sleep. First tell me the
+simplest option: just leave the lid open - it falls back to the built-in screen and
+stays awake. If I want it to keep running with the lid CLOSED, continue.
+
+Important: `caffeinate` does NOT prevent clamshell sleep - it only blocks idle
+sleep, not the lid-close trigger. Do not recommend it for this. On Apple Silicon the
+reliable path is Amphetamine plus its Power Protect helper:
+1. Have me install Amphetamine (Mac App Store, free - it is not on Homebrew).
+2. In its menu-bar icon: Quick Settings -> Session Defaults -> UNCHECK
+   "Allow system sleep when display is closed." That single checkbox is the key
+   setting.
+3. Install Power Protect when Amphetamine offers it (needs Touch ID / admin once).
+   It lets Amphetamine toggle `pmset -a disablesleep`, which is what actually keeps
+   an Apple Silicon Mac awake lid-closed - and it survives the USB/power events a KVM
+   fires when switching between computers.
+4. Start a session (Indefinitely) and stay on AC power.
+
+PHASE 4 - Verify it actually works. Do not take "it should work" on faith - prove
+it from the logs:
+1. Record a baseline timestamp: run `date "+%Y-%m-%d %H:%M:%S"`.
+2. Have me close the lid, switch the KVM away for about 30 seconds, then switch back.
+3. Check for a clamshell sleep after the baseline:
+   `pmset -g log | grep "$(date +%Y-%m-%d)" | grep -i "Clamshell Sleep"`
+   Compare the timestamps to the baseline. Filter on BOTH date and time - matching
+   time-of-day alone will pull in prior days' rows and mislead you.
+4. Zero clamshell-sleep entries after the baseline = it stayed awake (pass). If it
+   slept, Power Protect is probably not installed or the session was not active - go
+   back to Phase 3 and re-check.
+
+At the end, remind me: only run an Amphetamine session when I actually need lid-closed
+background work. A closed lid with no external display traps heat, so end the session
+when I am done and let the Mac sleep normally the rest of the time.</pre></div>
+        </div>
+
+        <div class="related">
+          <p style="color: #64748b; font-size: 0.9rem;">
+            Related: <a href="/build/claude-code-guardrails/">Claude Code Guardrails</a> -
+            set up safe-by-default permissions before you let an assistant run shell commands on your machine.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#" class="footer-home">Back to Top</a>
+      <nav class="footer-links">
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-meta">
+        &copy; <span id="year"></span> Aught Hour LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function copyBlock(btn) {
+      const block = btn.closest('.copy-bar').nextElementSibling;
+      const text = block.querySelector('pre').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy to clipboard'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
