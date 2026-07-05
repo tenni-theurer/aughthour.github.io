@@ -48,6 +48,10 @@
     .related { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
     .related a { color: #2dd4bf; text-decoration: none; border-bottom: 1px solid transparent; }
     .related a:hover { border-bottom-color: #2dd4bf; }
+    .spec-list { list-style: none; padding-left: 0; margin: 1rem 0; }
+    .spec-list li { color: #94a3b8; line-height: 1.6; margin: 0.6rem 0; padding-left: 1.4rem; position: relative; }
+    .spec-list li::before { content: "\2192"; position: absolute; left: 0; color: #2dd4bf; }
+    .spec-list strong { color: #e2e8f0; }
   </style>
 </head>
 <body>
@@ -73,101 +77,145 @@
       <div class="prompt-container">
         <h2 class="heavy">Mac Docking Doctor</h2>
         <div class="intro">
-          <p>One prompt that turns your AI assistant into a hands-on docking technician: it plugs a new KVM switch into your Mac correctly, gets both monitors and the mouse working, and sets the laptop up to keep running with the lid closed - then <strong>proves it worked from the sleep logs</strong> instead of leaving you to guess.</p>
-          <p>It works because a capable assistant with shell access can do the one thing a written guide can't: <strong>run the diagnostic, read the result, and verify the fix on your actual machine.</strong></p>
+          <p>This is the workstation I actually work from: two monitors, one keyboard, one mouse, one microphone, and a foot pedal I hold to talk - shared across <strong>four computers</strong> (a mix of laptops and a Mac mini) that I switch between with a single keypress through one KVM switch. Hit the button, and both screens plus every peripheral jump from one machine to the next.</p>
+          <p>Below is the hardware, why I bought what I bought, how we configured the parts that fight you - and a prompt at the end that sets the whole thing up, whether you're replicating my rig on another of your own machines or building a similar one from scratch.</p>
         </div>
 
         <div class="section-block">
-          <h3>The problem</h3>
-          <p class="intro">A new KVM looks simple and then isn't. One monitor lights up but not the second. The mouse is plugged in but dead. You close the lid to hand the monitors to another computer and the Mac silently goes to sleep. Every one of these has a specific, non-obvious cause - HDMI carries one display per cable, keyboard and mouse ride a separate USB uplink, and closed-lid operation on Apple Silicon has its own rules that <code>caffeinate</code> quietly fails to satisfy. The fixes are easy once you know them; finding them one forum thread at a time is not.</p>
+          <h3>The workstation</h3>
+          <ul class="spec-list">
+            <li><strong>Two 4K monitors</strong>, side by side, driven at once.</li>
+            <li><strong>One shared set of peripherals</strong> - keyboard, mouse, a USB desk microphone, and a USB foot pedal for push-to-talk dictation. I never re-plug them; they follow whichever computer is active.</li>
+            <li><strong>A KVM switch in the middle</strong> - the piece that turns a pile of computers into a single desk. One keypress moves both displays and all the peripherals to the next machine.</li>
+            <li><strong>Four computers</strong> hanging off it right now - laptops plus a Mac mini - each doing its own thing, any one of them a keypress away.</li>
+          </ul>
         </div>
 
         <div class="section-block">
-          <h3>What it does</h3>
+          <h3>Why this KVM (and what to buy)</h3>
+          <p class="intro">Most cheap KVMs do one of the two things I needed. The one worth buying does both: <strong>dual-monitor output</strong> and <strong>multiple computer inputs</strong>.</p>
           <ul class="post-list">
-            <li><strong>Reads your setup first.</strong> Runs <code>system_profiler</code> and <code>pmset</code> to see how many displays and USB devices the Mac actually detects - before touching anything.</li>
-            <li><strong>Wires the three separate paths.</strong> One HDMI cable per monitor (HDMI has no MST), a separate USB uplink for keyboard and mouse, and a separate charger - because a plain HDMI KVM passes none of those over the others.</li>
-            <li><strong>Fixes closed-lid the reliable way.</strong> Skips the <code>caffeinate</code> dead-end and sets up Amphetamine with its Power Protect helper, which is what actually keeps an Apple Silicon Mac awake lid-closed through a KVM switch.</li>
-            <li><strong>Verifies from the logs.</strong> Takes a baseline timestamp, has you run the real test, then greps <code>pmset -g log</code> for a clamshell-sleep event. Zero entries after the baseline = proven, not hoped.</li>
+            <li><strong>Dual monitor.</strong> HDMI can't split one cable into two displays (no MST), so a real dual-monitor KVM has two HDMI outputs to the monitors and two HDMI inputs per computer. Mine is an <strong>8K HDMI 2.1</strong> unit - overkill on paper, but the bandwidth headroom means two high-res displays never fight for it.</li>
+            <li><strong>Multiple computers.</strong> Mine takes <strong>four</strong>. Each computer plugs in with its own two HDMI cables, one USB uplink, and its own charger.</li>
+            <li><strong>Why not a dock?</strong> A USB-C or Thunderbolt dock is a one-computer device. A KVM is specifically the thing that lets several machines share one desk - that's the whole reason to buy this category instead of a dock.</li>
+          </ul>
+          <p class="intro">I'm currently <strong>maxed out at four</strong>, and it's working just fine for now. But I can see a world where it grows - plenty of teams run fleets of always-on Mac minis as workers, and if my agent workload keeps expanding I could imagine more minis on more ports, or a second KVM behind the first. For today, four is plenty.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>The foot pedal (voice)</h3>
+          <p class="intro">I dictate a lot, so a <strong>USB foot pedal</strong> is my push-to-talk button: hold it to record, release to send, hands never leave the keyboard. It rides the same USB uplink as the keyboard and mouse, so it switches with the KVM like everything else.</p>
+          <p class="intro">Configured through the pedal's own firmware plus a Karabiner-Elements rule: a <strong>hold</strong> sends the dictation tool's push-to-talk key, a quick <strong>tap</strong> sends Enter. The one thing to get right - the key the pedal sends has to match your dictation tool's <em>actual</em> push-to-talk binding, because those tools quietly change their defaults on you.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>How we configured it</h3>
+          <p class="intro">The wiring looks simple and then isn't. The parts that bit us, in order:</p>
+          <ul class="post-list">
+            <li><strong>Two monitors = two HDMI cables per computer.</strong> One cable only ever drives one screen.</li>
+            <li><strong>Peripherals ride a separate USB uplink</strong> - not the HDMI cables. A plugged-in mouse stays dead until that uplink is connected.</li>
+            <li><strong>Power is separate too.</strong> An HDMI KVM doesn't charge a laptop; each machine needs its own charger.</li>
+            <li><strong>Lid closed is its own fight.</strong> Switch the KVM away from an Apple Silicon Mac with the lid shut and it sleeps. <code>caffeinate</code> looks like it should stop that but doesn't - it only blocks idle sleep. What actually works is Amphetamine with its Power Protect helper, which we confirmed by closing the lid, switching away, and reading <code>pmset -g log</code> for a clamshell-sleep event that never came.</li>
+            <li><strong>The mic dies when the lid closes.</strong> The built-in microphone is sealed inside the shut laptop, so voice input goes silent. Fix: a USB desk mic set as the default input, with a one-command switch to flip back to the built-in mic when I undock and go mobile.</li>
           </ul>
         </div>
 
         <div class="caveat">
-          <strong>The load-bearing detail.</strong> The verification phase is the whole point. <code>caffeinate</code> looks like it should keep a lid-closed Mac awake - it sets a sleep-prevention assertion and everything - but it only blocks <em>idle</em> sleep, not the lid-close trigger, so it fails silently. The only way to know your setup actually holds is to close the lid, switch away, and check the sleep log. This prompt makes the assistant do exactly that before it tells you you're done.
+          <strong>The load-bearing idea.</strong> A KVM is what turns "several computers" into "one workstation." Everything else here - the dual HDMI, the closed-lid sleep fix, the external mic - is just the work of making a docked, lid-closed Mac behave like a desktop that happens to be one of four brains you can summon to the same two screens.
         </div>
 
         <div class="section-block">
           <h3>The prompt</h3>
-          <p class="intro" style="margin-bottom: 1rem;">Paste this into Claude Code (or any assistant that can run shell commands on your Mac) when you're setting up a KVM or trying to get closed-lid operation working. It's macOS + Apple Silicon specific.</p>
+          <p class="intro" style="margin-bottom: 1rem;">Paste this into Claude Code (or any assistant that can run shell commands on the Mac) to set the whole thing up - another of your own machines, or a similar rig from scratch. It walks the wiring, closed-lid operation, the microphone, and the foot pedal, and verifies the hard part from the logs. macOS + Apple Silicon.</p>
           <div class="copy-bar">
             <span>mac-docking-doctor-prompt.md</span>
             <button class="copy-btn" onclick="copyBlock(this)">Copy to clipboard</button>
           </div>
-          <div class="prompt-block"><pre id="prompt-text">You are helping me set up a KVM switch so my Mac works the way I want at my
-desk: two external monitors, one shared keyboard and mouse, and the option to
-keep working with the laptop lid closed. You can run shell commands on my Mac -
-use them to diagnose and to VERIFY each step, don't just hand me generic advice.
-Work through the phases below one at a time, and after every change confirm it
-with a command before moving on.
+          <div class="prompt-block"><pre id="prompt-text">You are helping me set up (or replicate) a docked, multi-computer workstation.
+The end state: two external monitors and one shared set of peripherals -
+keyboard, mouse, microphone, and optionally a foot pedal for push-to-talk voice -
+all switched between several computers (laptops and/or a Mac mini) through a
+single KVM switch, one keypress to move the whole desk from one machine to the
+next. You can run shell commands on this Mac; use them to diagnose and to VERIFY
+each step, don't just give generic advice. Work the phases one at a time and
+confirm each with a command before moving on.
 
-PHASE 1 - See what's actually connected.
-Run `system_profiler SPDisplaysDataType` and tell me how many external displays
-the Mac sees right now (plus the built-in). Run `pmset -g batt` to check whether
-I'm on AC power or battery. Summarize the current state in plain language before
-changing anything.
+Assume this unless I tell you otherwise:
+- The KVM is a dual-monitor HDMI 2.1 unit with several computer inputs (mine
+  takes four).
+- Each computer connects to the KVM with THREE separate things: 2x HDMI (one
+  cable per monitor), 1x USB uplink (carries keyboard, mouse, mic, and pedal
+  together), and its own power. A KVM does not pass power, and it cannot split
+  one video cable into two displays.
+- This machine is an Apple Silicon Mac that I may run with the lid closed.
 
-PHASE 2 - Wire the KVM correctly. A KVM keeps video, USB, and power on SEPARATE
-cables, so walk me through each one and check it:
-- Video: HDMI carries only ONE display per cable (it has no MST), so two monitors
-  means two HDMI cables running from the computer into the KVM. If only one monitor
-  lights up, I am probably missing the second video cable. (Single-cable
-  dual-monitor only works on a USB-C / Thunderbolt KVM via DisplayPort MST - not on
-  a plain HDMI KVM.)
-- Keyboard and mouse: these travel over a SEPARATE USB uplink cable, from the KVM's
-  host / "USB-B in" / upstream port to a USB port on the laptop - NOT over the HDMI
-  cables. If my mouse is dead, check that uplink: run `system_profiler
-  SPUSBDataType`. If the Mac only sees Apple's own internal hubs and no
-  mouse/receiver, the uplink is not connected.
-- Power: a plain HDMI KVM does NOT charge the laptop. I need to plug the laptop's
-  own charger in separately.
-After I fix the wiring, re-run the display and USB checks and confirm both monitors
-and the mouse now show up.
+PHASE 1 - Inventory what's connected. Run and summarize, before changing anything:
+- `system_profiler SPDisplaysDataType` - external displays vs built-in.
+- `system_profiler SPUSBDataType` - is the keyboard / mouse / mic / pedal present?
+- `pmset -g batt` - AC power or battery?
+- `SwitchAudioSource -a -t input` (if installed) - available microphones.
 
-PHASE 3 - Closed-lid (clamshell) operation. macOS runs with the lid closed only
-when ALL of these are true: on AC power, an external display connected, and an
-external keyboard/mouse connected. If I switch the KVM to another computer while my
-lid is closed, this Mac loses its display and goes to sleep. First tell me the
-simplest option: just leave the lid open - it falls back to the built-in screen and
-stays awake. If I want it to keep running with the lid CLOSED, continue.
+PHASE 2 - Wire this computer into the KVM. Video, USB, and power are three
+SEPARATE cables - walk each and check it:
+- Video: HDMI carries ONE display per cable (no MST), so two monitors = two HDMI
+  cables from this computer into the KVM. Only one monitor lighting up usually
+  means the second cable is missing. (Single-cable dual-monitor only works on a
+  USB-C / Thunderbolt KVM via DisplayPort MST - not a plain HDMI KVM.)
+- Keyboard / mouse / mic / pedal: they all ride a SEPARATE USB uplink cable, from
+  the KVM's host / "USB-B in" / upstream port to a USB port on this computer - not
+  the HDMI cables. A dead mouse or mic means the uplink isn't connected. Check with
+  `system_profiler SPUSBDataType`; if the Mac sees only Apple's own internal hubs,
+  the uplink is not attached.
+- Power: plug this computer's own charger in separately.
+After I fix wiring, re-run the display and USB checks and confirm both monitors
+and all the peripherals enumerate.
 
-Important: `caffeinate` does NOT prevent clamshell sleep - it only blocks idle
-sleep, not the lid-close trigger. Do not recommend it for this. On Apple Silicon the
-reliable path is Amphetamine plus its Power Protect helper:
-1. Have me install Amphetamine (Mac App Store, free - it is not on Homebrew).
-2. In its menu-bar icon: Quick Settings -> Session Defaults -> UNCHECK
-   "Allow system sleep when display is closed." That single checkbox is the key
-   setting.
-3. Install Power Protect when Amphetamine offers it (needs Touch ID / admin once).
-   It lets Amphetamine toggle `pmset -a disablesleep`, which is what actually keeps
-   an Apple Silicon Mac awake lid-closed - and it survives the USB/power events a KVM
-   fires when switching between computers.
-4. Start a session (Indefinitely) and stay on AC power.
+PHASE 3 - Closed-lid (clamshell) operation, if I want this Mac to keep running
+lid-closed while the KVM is switched to another computer. macOS runs lid-closed
+only when ALL are true: on AC power, an external display connected, and an external
+keyboard/mouse. Switch the KVM away with the lid closed and it sleeps. Simplest
+option: leave the lid open (it falls back to the built-in screen). For true
+lid-closed:
+- Do NOT use `caffeinate` - it only blocks idle sleep, not the lid-close trigger,
+  and fails silently here.
+- Install Amphetamine (Mac App Store, free - not on Homebrew). Quick Settings ->
+  Session Defaults -> UNCHECK "Allow system sleep when display is closed."
+- Install its Power Protect helper (Touch ID once). It toggles
+  `pmset -a disablesleep`, the real mechanism that holds an Apple Silicon Mac awake
+  lid-closed, and it survives the USB/power events a KVM fires when switching
+  between computers.
+- Start a session (Indefinitely) and stay on AC.
 
-PHASE 4 - Verify it actually works. Do not take "it should work" on faith - prove
-it from the logs:
-1. Record a baseline timestamp: run `date "+%Y-%m-%d %H:%M:%S"`.
-2. Have me close the lid, switch the KVM away for about 30 seconds, then switch back.
-3. Check for a clamshell sleep after the baseline:
-   `pmset -g log | grep "$(date +%Y-%m-%d)" | grep -i "Clamshell Sleep"`
-   Compare the timestamps to the baseline. Filter on BOTH date and time - matching
-   time-of-day alone will pull in prior days' rows and mislead you.
-4. Zero clamshell-sleep entries after the baseline = it stayed awake (pass). If it
-   slept, Power Protect is probably not installed or the session was not active - go
-   back to Phase 3 and re-check.
+PHASE 4 - Microphone, especially lid-closed. Closing the lid seals the built-in
+mic, so anything on the default input (voice dictation, meetings) goes quiet. Set
+an external mic as the default:
+- List inputs: `SwitchAudioSource -a -t input` (if missing:
+  `brew install switchaudio-osx`).
+- Switch: `SwitchAudioSource -t input -s "&lt;external mic name&gt;"`.
+- Offer to add shell aliases (e.g. `mic-desk` / `mic-laptop` / `mic-now`) so I can
+  flip between the external mic (docked) and the built-in (mobile) in one command.
 
-At the end, remind me: only run an Amphetamine session when I actually need lid-closed
-background work. A closed lid with no external display traps heat, so end the session
-when I am done and let the Mac sleep normally the rest of the time.</pre></div>
+PHASE 5 - Foot pedal for push-to-talk voice (optional). If I have a USB foot pedal,
+help me use it as a push-to-talk key for my dictation tool:
+- Confirm it enumerates: `system_profiler SPUSBDataType` (find it by name / vendor
+  id).
+- Program its firmware, or a Karabiner-Elements rule, so a HOLD sends the
+  push-to-talk key my dictation tool expects and a quick TAP optionally sends Enter.
+- Match the key to the tool's ACTUAL push-to-talk binding - check the tool's
+  settings, don't assume it's Space; dictation tools quietly migrate their default
+  key.
+
+PHASE 6 - Verify the hard part (closed-lid) actually works - prove it from the logs:
+1. Baseline: `date "+%Y-%m-%d %H:%M:%S"`.
+2. Close the lid, switch the KVM away for ~30 seconds, switch back.
+3. `pmset -g log | grep "$(date +%Y-%m-%d)" | grep -i "Clamshell Sleep"` - compare
+   to the baseline (filter on BOTH date and time; time-of-day alone pulls prior
+   days). Zero entries after the baseline = it stayed awake. If it slept, Power
+   Protect isn't active - go back to Phase 3.
+
+At the end, remind me: only run an Amphetamine session when I actually need
+lid-closed background work (a closed lid with no external display traps heat), and
+switch the mic back to the built-in one when I undock and go mobile.</pre></div>
         </div>
 
         <div class="related">
