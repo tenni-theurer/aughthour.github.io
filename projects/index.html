@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Aught Hour</title>
+  <meta name="description" content="Live builds incubated at Aught Hour - real products, running on their own stack, kept alive as working showcases.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .projects-list { margin-top: 3rem; }
+    .project-card {
+      display: grid; grid-template-columns: 96px 1fr; gap: 1.5rem; align-items: start;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: rgba(255,255,255,0.2); }
+    .project-logo { width: 96px; height: 96px; border-radius: 16px; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .project-logo img { width: 72px; height: 72px; object-fit: contain; }
+    .project-card h3 { margin: 0 0 0.4rem; font-size: 1.4rem; }
+    .project-card h3 a { color: #f1f5f9; text-decoration: none; border-bottom: 1px solid transparent; }
+    .project-card h3 a:hover { border-bottom-color: #2dd4bf; }
+    .project-meta { font-size: 0.85rem; color: #64748b; margin-bottom: 0.75rem; }
+    .project-meta span + span::before { content: " · "; }
+    .project-desc { color: #94a3b8; margin: 0 0 1rem; line-height: 1.65; }
+    .project-status { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 4px; background: rgba(45,212,191,0.1); color: #2dd4bf; margin-left: 8px; vertical-align: middle; }
+    .project-links a { color: #2dd4bf; text-decoration: none; font-weight: 600; margin-right: 1.5rem; }
+    .project-links a:hover { text-decoration: underline; }
+    .aside { color: #64748b; margin-top: 2.5rem; font-size: 0.95rem; }
+    .aside a { color: #2dd4bf; }
+    @media (max-width: 640px) {
+      .project-card { grid-template-columns: 1fr; }
+      .project-logo { width: 72px; height: 72px; }
+      .project-logo img { width: 54px; height: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="/" class="logo"><span class="logo-dot"><img src="/images/aughthour-logo-150x150.png" alt=""></span>Aught Hour</a>
+        <ul class="nav-links">
+          <li><a href="/#story">Story</a></li>
+          <li><a href="/#work">The Work</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/#proof">Experience</a></li>
+          <li><a href="/talks/">Talks</a></li>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/build/">Build</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section-alt" style="padding-top: 120px;">
+    <div class="container">
+      <div class="offset-left">
+        <div class="vertical-label">Build</div>
+        <h2>Projects</h2>
+        <p class="large-text">Aught Hour is where builds get made, used, and kept running. These are the live ones - real products on their own stack, open to try.</p>
+      </div>
+
+      <div class="projects-list">
+
+        <div class="project-card">
+          <div class="project-logo"><img src="/projects/whatsthepoint/img/logo.png" alt="What's The Point logo"></div>
+          <div>
+            <h3><a href="/projects/whatsthepoint/">What's The Point</a><span class="project-status">Live</span></h3>
+            <div class="project-meta"><span>AI-powered college planning</span><span>Built with my son, Nov 2025 - Jan 2026</span><span>Web app</span></div>
+            <p class="project-desc">Could an LLM do the job of a college counselor that costs thousands of dollars? A question we first asked when Claude 2 came out in 2023, and answered by building one together in his sophomore year - a quarter-by-quarter roadmap, weekly priorities with a coach that grades the week, and a story coach for the essay. The counselor money went into a brokerage account in his name instead, earned week by week. It worked - and within a year he had outgrown the counselor and kept the LLM, which is the more interesting result.</p>
+            <div class="project-links">
+              <a href="https://whatsthepoint.aughthour.com" target="_blank" rel="noopener">Open the app</a>
+              <a href="/projects/whatsthepoint/">About this build</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="aside">Looking for the prompts, setup guides and tools instead? Those live in <a href="/build/">Build</a>.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#" class="footer-home">Back to Top</a>
+      <nav class="footer-links">
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-meta">
+        &copy; <span id="year"></span> Aught Hour LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

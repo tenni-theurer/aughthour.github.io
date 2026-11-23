@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's The Point - Aught Hour</title>
+  <meta name="description" content="What's The Point: AI-powered college planning. A roadmap, weekly priorities, and a story coach for the college application year. An Aught Hour incubated build.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .page { max-width: 860px; margin: 0 auto; }
+    .intro { color: #94a3b8; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .intro a, .section-block a { color: #2dd4bf; }
+    .intro strong, .section-block strong { color: #e2e8f0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.75rem 0 0.5rem; }
+    .cta a { display: inline-block; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .cta .primary { background: #2dd4bf; color: #0f172a; }
+    .cta .secondary { border: 1px solid rgba(255,255,255,0.18); color: #e2e8f0; }
+    .cta a:hover { opacity: 0.9; }
+    .meta { color: #64748b; font-size: 0.9rem; margin-top: 1rem; }
+    .meta span + span::before { content: " · "; }
+    .section-block { margin-top: 2.75rem; }
+    .section-block h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+    .section-block p { color: #94a3b8; line-height: 1.7; margin: 0 0 1rem; }
+    .parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+    .part { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem 1.4rem; }
+    .part h4 { margin: 0 0 0.4rem; font-size: 1.05rem; color: #f1f5f9; }
+    .part p { margin: 0; font-size: 0.95rem; }
+    .shots { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+    .shot { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { color: #64748b; font-size: 0.85rem; padding: 0.7rem 1rem; }
+    .stack { color: #94a3b8; line-height: 1.7; padding-left: 1.2rem; margin: 0.5rem 0 0; }
+    .stack li { margin: 0.35rem 0; }
+    .stack code { background: rgba(255,255,255,0.06); color: #cbd5e1; padding: 1px 6px; border-radius: 4px; font-family: 'SF Mono','Fira Code',monospace; font-size: 0.88em; }
+    .back { display: inline-block; margin-top: 2.5rem; color: #2dd4bf; text-decoration: none; }
+    @media (max-width: 640px) { .parts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="/" class="logo"><span class="logo-dot"><img src="/images/aughthour-logo-150x150.png" alt=""></span>Aught Hour</a>
+        <ul class="nav-links">
+          <li><a href="/#story">Story</a></li>
+          <li><a href="/#work">The Work</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/#proof">Experience</a></li>
+          <li><a href="/talks/">Talks</a></li>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/build/">Build</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section-alt" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="container">
+      <div class="page">
+        <div class="vertical-label">Projects</div>
+        <h2 class="heavy">What's The Point</h2>
+        <div class="intro">
+          <p>AI-powered college planning, built with my son in the fall of his sophomore year. A student says where they want to end up; the app turns that into a roadmap, keeps it honest week by week, and helps them find the story in what they have actually done. It is also the project where I watched what LLMs do for a student, up close, for a year and a half.</p>
+        </div>
+        <div class="cta">
+          <a class="primary" href="https://whatsthepoint.aughthour.com" target="_blank" rel="noopener">Open the app</a>
+          <a class="secondary" href="/projects/">All projects</a>
+        </div>
+        <div class="meta"><span>Live</span><span>Built Nov 2025 - Jan 2026</span><span>A mother-and-son build, incubated at Aught Hour</span></div>
+
+        <div class="section-block">
+          <h3>The question</h3>
+          <p>In July 2023 Claude 2 came out, and it was the first model where the coding, math and reasoning felt like something you could lean on rather than a party trick. My son was in middle school. We asked a question that seemed slightly absurd at the time: could a model like this do the job of a private college counselor?</p>
+          <p>A counselor costs thousands of dollars, and what you get for it is mostly structure. A plan. A weekly check-in. Someone who notices when you drift, and someone who helps you find the story in what you have done. Not the relationships or the back-channel knowledge - the structure. The part that costs the money.</p>
+          <p>By the fall of his sophomore year the models had grown into the question. So instead of hiring a counselor, we built one.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Built with him, not for him</h3>
+          <p>This was his project as much as mine. He shaped what the product needed to be: what a roadmap had to show to be useful, what a week should look like, what counted as done, what the coach should sound like and when it should push back. He built alongside me, and the app changed every time he used it and told us what was wrong. The roadmap, priorities and stories views are the shape they are because a high-school sophomore insisted on them.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>The incentive program</h3>
+          <p>The money we did not spend on a counselor went to him instead. He wants to study finance, so we opened a brokerage account in his name and tied it to the app: each week's priorities and goals, once they were actually done, earned a contribution into the account, which he then had to decide how to invest.</p>
+          <p>That is the philosophy underneath the whole thing: <strong>learning by doing</strong>. He learned to plan a year and run a week because the weeks had consequences. He learned how markets work with real money that he had earned by doing the work. And the college prep got done.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>What it does</h3>
+          <div class="parts">
+            <div class="part"><h4>Roadmap</h4><p>One prompt becomes a quarter-by-quarter plan with target, reach and safety schools and the goals behind them. Every revision is versioned, and a coach can rewrite the plan in conversation.</p></div>
+            <div class="part"><h4>Weekly priorities</h4><p>The roadmap breaks into a week of concrete tasks. The coach suggests, the student checks off, and at the end of the week the coach evaluates what moved and what did not.</p></div>
+            <div class="part"><h4>Story coach</h4><p>Raw notes about an experience get pulled apart into hook, context, conflict, action, growth and connection - the bones of an essay - then developed in conversation.</p></div>
+            <div class="part"><h4>Research</h4><p>College reports assembled from the schools' own pages, so the comparison is grounded in what the school actually says, not a ranking table.</p></div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>What it looks like</h3>
+          <p><strong>These screenshots show a fictional student</strong> - "Maya Chen" at "Ridgeview High" is made up, as are her schools, scores and goals. Nothing here is my son's actual plan.</p>
+          <div class="shots">
+            <figure class="shot"><img src="/projects/whatsthepoint/img/roadmap.png" alt="The roadmap view: target, reach and safety schools with a quarter-by-quarter plan"><figcaption>The roadmap. Schools in three tiers, goals, and the plan by quarter. (Sample data.)</figcaption></figure>
+            <figure class="shot"><img src="/projects/whatsthepoint/img/priorities.png" alt="Weekly priorities with the coach's evaluation of the week"><figcaption>Weekly priorities, with the coach's read on the week. (Sample data.)</figcaption></figure>
+            <figure class="shot"><img src="/projects/whatsthepoint/img/stories.png" alt="Story moments board: brainstorming, developing, ready - with the story coach alongside"><figcaption>Story moments, moving from brainstorm to essay-ready, with the story coach alongside. (Sample data.)</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>What happened next</h3>
+          <p>He used it through that school year and into the next. Then he stopped needing it, and that is the interesting part. Building it had taught him how to work with a model: what it is good at, where it bluffs, how to make it show its work. At some point the app became the slow way to do what he could do directly. He built his own harness - his own setup for putting LLMs to work - and used it during an internship at Zaru Systems, updating business models and learning the domain with a model alongside him. Today it is simply part of how he learns and researches. Not a product he uses. A way he works.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>The model takes all</h3>
+          <p>There is a thesis in my industry that the model eats the app layer: every purpose-built wrapper is a temporary scaffold, useful until the person on the other side can talk to the model directly. I watched that happen at my kitchen table. We built a college counselor out of an LLM, it worked, and within a year the student it was built for had outgrown the counselor and kept the LLM. The product's success was making itself unnecessary.</p>
+          <p>That is also why this stayed a project and never became its own company. A wrapper whose best outcome is that the user no longer needs it is a fine thing to build for your kid and a poor thing to raise money for. The durable asset was not the app. It was what he learned to do without it.</p>
+          <p>I spend my working life on how people connect with AI. This let me watch it through a student's lens, in my own house, over a year and a half: from "can it do a counselor's job?" to a kid who builds his own tools and does not think of that as remarkable. The counselor question turned out to be the small one. The larger answer was what a teenager becomes when a capable model is part of how he learns - which is, in the end, my story too.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>How it was built</h3>
+          <p>Prototyped in Lovable over about two months in the fall of his sophomore year, then moved onto the Aught Hour stack in November 2026 so it keeps running without a platform in the middle.</p>
+          <ul class="stack">
+            <li><strong>Frontend:</strong> React, Vite, TypeScript, Tailwind. Static site on Render.</li>
+            <li><strong>Backend:</strong> Supabase - auth, Postgres with row-level security, six edge functions for the coaches.</li>
+            <li><strong>Model:</strong> Gemini, behind a provider layer that swaps with an environment variable.</li>
+            <li><strong>Ops:</strong> a weekly keepalive that doubles as the uptime check. That is the whole on-call rotation.</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>Why it lives here</h3>
+          <p>Aught Hour is an incubator as much as a studio. Builds get made, used by real people, and then either grow or get kept alive as working showcases. This one is a showcase: it did its job for one student, it is not under active development, and it is fully running and open to anyone who wants to try it. If you have a student at home and the same question, start here.</p>
+        </div>
+
+        <a class="back" href="/projects/">&larr; All projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#" class="footer-home">Back to Top</a>
+      <nav class="footer-links">
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-meta">
+        &copy; <span id="year"></span> Aught Hour LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
