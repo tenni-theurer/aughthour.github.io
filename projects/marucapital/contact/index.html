@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Maru Capital</title>
+    <link rel="icon" type="image/svg+xml" href="/projects/marucapital/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1B2A4A;
+            background: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ── Nav ── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #ffffff;
+            border-bottom: 1px solid #e8eaee;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-logo .gold { color: #d88e26; }
+        .nav-logo .navy { color: #1B2A4A; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1B2A4A;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: #d88e26; }
+
+        .nav-links .btn-outline {
+            border: 1.5px solid #1B2A4A;
+            padding: 6px 18px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links .btn-outline:hover {
+            background: #1B2A4A;
+            color: #ffffff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #1B2A4A;
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #e8eaee;
+                gap: 1.25rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            }
+            .hamburger { display: flex; }
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            position: relative;
+            height: 50vh;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('/projects/marucapital/static/img/hero-contact.jpg') center/cover no-repeat;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(27, 42, 74, 0.65);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            padding: 0 24px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* ---- CONTENT ---- */
+        .content-section {
+            padding: 80px 24px;
+        }
+
+        .content-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d88e26;
+            margin-bottom: 16px;
+        }
+
+        .content-inner h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1B2A4A;
+            margin-bottom: 20px;
+        }
+
+        .content-inner .desc {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #4b5563;
+            margin-bottom: 40px;
+        }
+
+        .email-link {
+            display: inline-block;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1B2A4A;
+            background: #f8f6f3;
+            padding: 20px 40px;
+            border-radius: 4px;
+            transition: background 0.2s;
+            margin-bottom: 32px;
+        }
+
+        .email-link:hover {
+            background: #f0ebe4;
+        }
+
+        .location {
+            font-size: 15px;
+            color: #6b7280;
+        }
+
+        /* ---- FOOTER ---- */
+        .footer {
+            background: #1B2A4A;
+            color: #ffffff;
+            padding: 64px 24px 32px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .gold {
+            color: #d88e26;
+        }
+
+        .footer-tagline {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.75);
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #d88e26;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 48px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.4);
+            transition: color 0.2s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #d88e26;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <a href="/projects/marucapital/" class="nav-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d88e26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span><span class="navy">Maru</span><span class="gold">Capital</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/projects/marucapital/about/">About</a></li>
+            <li><a href="/projects/marucapital/how-it-works/">How It Works</a></li>
+            <li><a href="/projects/marucapital/contact/">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Contact</h1>
+            <p>We welcome conversations with founders, operators, and co-investors.</p>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content-section">
+        <div class="content-inner">
+            <span class="label">GET IN TOUCH</span>
+            <h2>Let's talk.</h2>
+            <p class="desc">Whether you're building in the household energy space, exploring investment opportunities, or want to understand the market - we'd welcome the conversation.</p>
+            <a href="https://aughthour.com/#contact" class="email-link" target="_blank" rel="noopener">Reach us through Aught Hour</a>
+            <p class="location">Maru Capital is based in the United States.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d88e26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <span>Maru<span class="gold">Capital</span></span>
+                </div>
+                <p class="footer-tagline">Scoring energy risk at the location level.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/projects/marucapital/about/">About</a></li>
+                    <li><a href="/projects/marucapital/how-it-works/">How It Works</a></li>
+                    <li><a href="/projects/marucapital/blog/">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="/projects/marucapital/contact/">Get in Touch</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Maru Capital. All rights reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="/projects/">Aught Hour Projects</a>
+            <a href="https://aughthour.com/privacy.html" target="_blank">Privacy</a>
+                <a href="https://aughthour.com/terms.html" target="_blank">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.getElementById('hamburger').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+    </script>
+</body>
+</html>

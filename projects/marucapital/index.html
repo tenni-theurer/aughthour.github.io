@@ -1,137 +1,742 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MaruCapital - Aught Hour</title>
-  <meta name="description" content="MaruCapital: an energy risk score for any US location, built for the installers, lenders, insurers and utilities whose decisions assume the grid is reliable. An Aught Hour incubated build.">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <style>
-    .page { max-width: 860px; margin: 0 auto; }
-    .intro { color: #94a3b8; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.25rem; }
-    .intro a, .section-block a { color: #2dd4bf; }
-    .intro strong, .section-block strong { color: #e2e8f0; }
-    .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.75rem 0 0.5rem; }
-    .cta a { display: inline-block; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
-    .cta .primary { background: #2dd4bf; color: #0f172a; }
-    .cta .secondary { border: 1px solid rgba(255,255,255,0.18); color: #e2e8f0; }
-    .cta a:hover { opacity: 0.9; }
-    .meta { color: #64748b; font-size: 0.9rem; margin-top: 1rem; }
-    .meta span + span::before { content: " · "; }
-    .section-block { margin-top: 2.75rem; }
-    .section-block h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
-    .section-block p { color: #94a3b8; line-height: 1.7; margin: 0 0 1rem; }
-    .parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
-    .part { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem 1.4rem; }
-    .part h4 { margin: 0 0 0.4rem; font-size: 1.05rem; color: #f1f5f9; }
-    .part p { margin: 0; font-size: 0.95rem; }
-    .shots { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
-    .shot { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
-    .shot img { display: block; width: 100%; height: auto; }
-    .shot figcaption { color: #64748b; font-size: 0.85rem; padding: 0.7rem 1rem; }
-    .stack { color: #94a3b8; line-height: 1.7; padding-left: 1.2rem; margin: 0.5rem 0 0; }
-    .stack li { margin: 0.35rem 0; }
-    .stack code { background: rgba(255,255,255,0.06); color: #cbd5e1; padding: 1px 6px; border-radius: 4px; font-family: 'SF Mono','Fira Code',monospace; font-size: 0.88em; }
-    .back { display: inline-block; margin-top: 2.5rem; color: #2dd4bf; text-decoration: none; }
-    @media (max-width: 640px) { .parts { grid-template-columns: 1fr; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maru Capital - Energy Risk Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="/projects/marucapital/static/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1B2A4A;
+            background: #ffffff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ── Nav ── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #ffffff;
+            border-bottom: 1px solid #e8eaee;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-logo .gold { color: #d88e26; }
+        .nav-logo .navy { color: #1B2A4A; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1B2A4A;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: #d88e26; }
+
+        .nav-links .btn-outline {
+            border: 1.5px solid #1B2A4A;
+            padding: 6px 18px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links .btn-outline:hover {
+            background: #1B2A4A;
+            color: #ffffff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #1B2A4A;
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* ── Hero Carousel ── */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 500px;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 0 8vh 5vw;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .hero-slide.active { opacity: 1; }
+
+        .hero-slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .hero-slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero-slide h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero-slide p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.75rem;
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 560px;
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 3vh;
+            left: 5vw;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .hero-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            padding: 0;
+        }
+
+        .hero-dot.active { background: #ffffff; }
+
+        .hero { cursor: pointer; }
+
+        .btn-gold {
+            display: inline-block;
+            background: #d88e26;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 4px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-gold:hover {
+            background: #c07d1e;
+            transform: translateY(-1px);
+        }
+
+        /* ── Stats ── */
+        .stats {
+            background: #f8f9fb;
+            padding: 5rem 2rem;
+        }
+
+        .stats-grid {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number.red { color: #c0392b; }
+        .stat-number.navy { color: #1B2A4A; }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #5a6577;
+            max-width: 240px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* ── Value Prop ── */
+        .value-prop {
+            padding: 6rem 2rem;
+            background: #ffffff;
+        }
+
+        .value-prop-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .value-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d88e26;
+            margin-bottom: 1rem;
+        }
+
+        .value-prop h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 1.25rem;
+            color: #1B2A4A;
+        }
+
+        .value-prop .body-text {
+            font-size: 1.05rem;
+            color: #5a6577;
+            line-height: 1.7;
+        }
+
+        .value-prop-img {
+            width: 100%;
+            border-radius: 4px;
+            display: block;
+        }
+
+        /* ── Logo Marquee ── */
+        .logo-marquee-section {
+            background: #f0f1f4;
+            padding: 3rem 0;
+            overflow: hidden;
+        }
+
+        .logo-marquee-label {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #8a919e;
+            margin-bottom: 2rem;
+        }
+
+        .logo-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 25s linear infinite;
+        }
+
+        .logo-marquee:hover { animation-play-state: paused; }
+
+        .logo-marquee-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3rem;
+            flex-shrink: 0;
+        }
+
+        .logo-marquee-item img {
+            filter: grayscale(100%);
+            opacity: 0.3;
+        }
+
+        .logo-marquee-item img[alt="Visa"] { height: 56px; }
+        .logo-marquee-item img[alt="Global Lending Services"] { height: 44px; }
+        .logo-marquee-item img[alt="AmeriCredit"] { height: 150px; }
+        .logo-marquee-item img[alt="Climate Earth"] { height: 60px; }
+        .logo-marquee-item img[alt="Yahoo"] { height: 98px; }
+        .logo-marquee-item img[alt="Verizon"] { height: 96px; }
+        .logo-marquee-item img[alt="IBM"] { height: 60px; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ── Track Record ── */
+        .track-record {
+            background: #f8f9fb;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .track-record .value-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #8a919e;
+            margin-bottom: 1.25rem;
+        }
+
+        .track-record h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1B2A4A;
+            margin-bottom: 1.25rem;
+        }
+
+        .track-record .body-text {
+            font-size: 1.05rem;
+            color: #5a6577;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .track-record a {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1B2A4A;
+            transition: color 0.2s;
+        }
+
+        .track-record a:hover { color: #d88e26; }
+
+        /* ── CTA ── */
+        .cta {
+            background: #1B2A4A;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 2rem;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            background: #1B2A4A;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 6rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .footer-logo .gold { color: #d88e26; }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .footer-columns {
+            display: flex;
+            gap: 4rem;
+            margin-left: auto;
+        }
+
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li { margin-bottom: 0.4rem; }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover { color: #ffffff; }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.4);
+            transition: color 0.2s;
+        }
+
+        .footer-bottom a:hover { color: rgba(255, 255, 255, 0.7); }
+
+        .footer-legal { display: flex; gap: 1.5rem; }
+
+        /* ── Mobile ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #e8eaee;
+                gap: 1.25rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            }
+            .hamburger { display: flex; }
+
+            .hero-slide h1 { font-size: 2rem; }
+            .hero-slide p { font-size: 1rem; }
+            .hero { height: 75vh; min-height: 420px; }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .stat-number { font-size: 2.5rem; }
+
+            .value-prop-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .value-prop-text { order: 1; }
+            .value-prop-image { order: 2; }
+
+            .team-logos { gap: 2rem; }
+
+            .footer-inner { flex-direction: column; }
+            .footer-columns { gap: 2.5rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="container">
-      <div class="nav-content">
-        <a href="/" class="logo"><span class="logo-dot"><img src="/images/aughthour-logo-150x150.png" alt=""></span>Aught Hour</a>
-        <ul class="nav-links">
-          <li><a href="/#story">Story</a></li>
-          <li><a href="/#work">The Work</a></li>
-          <li><a href="/projects/">Projects</a></li>
-          <li><a href="/#proof">Experience</a></li>
-          <li><a href="/talks/">Talks</a></li>
-          <li><a href="/writing/">Writing</a></li>
-          <li><a href="/build/">Build</a></li>
-        </ul>
-      </div>
+
+<!-- Nav -->
+<nav class="nav">
+    <a href="/projects/marucapital/" class="nav-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d88e26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span><span class="navy">Maru</span><span class="gold">Capital</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/projects/marucapital/about/">About</a></li>
+        <li><a href="/projects/marucapital/how-it-works/">How It Works</a></li>
+        <li><a href="/projects/marucapital/contact/">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>
+
+<!-- Hero Carousel -->
+<section class="hero">
+    <div class="hero-slide active">
+        <div class="hero-slide-bg" style="background-image:url('/projects/marucapital/static/img/hero-home.jpg'); background-position: center 40%"></div>
+        <div class="hero-slide-content">
+            <h1>Grid fragility is the blind spot in physical asset valuation.</h1>
+            <p>Maru scores energy risk at the location level - so the right decisions happen before the next outage.</p>
+            <a href="/projects/marucapital/contact/" class="btn-gold">Let's Talk</a>
+        </div>
     </div>
-  </nav>
-
-  <section class="section-alt" style="padding-top: 120px; padding-bottom: 80px;">
-    <div class="container">
-      <div class="page">
-        <div class="vertical-label">Projects</div>
-        <h2 class="heavy">MaruCapital</h2>
-        <div class="intro">
-          <p>The FICO Score for Energy. Every home, clinic and office is appraised, insured and financed on the assumption that the grid stays up. MaruCapital scores how likely that assumption is to fail at a given location, and what it costs when it does, so the people making those decisions can see the risk before the outage.</p>
+    <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image:url('/projects/marucapital/static/img/storm-resilience.jpg')"></div>
+        <div class="hero-slide-content">
+            <h1>A Grid Failing in a Predictable Direction</h1>
+            <p>Blackouts are projected to increase 34x by 2030. That's not a weather problem - it's an infrastructure problem.</p>
+            <a href="/projects/marucapital/contact/" class="btn-gold">Let's Talk</a>
         </div>
-        <div class="cta">
-          <a class="primary" href="https://marucapital.aughthour.com" target="_blank" rel="noopener">Open the site</a>
-          <a class="secondary" href="/projects/">All projects</a>
-        </div>
-        <div class="meta"><span>Live</span><span>Built 2026</span><span>A three-founder venture, product incubated at Aught Hour</span></div>
-
-        <div class="section-block">
-          <h3>The problem</h3>
-          <p>Flood, fire and wind each have a score that lenders and insurers price against. Power does not. Outage data exists, scattered across utility filings and federal reliability reports, but none of it reaches the moment where a loan is priced, a policy is written or a backup system is sized.</p>
-          <p>The gap is uneven. Dallas gets frequent short outages. Houston gets fewer, and they last days. Same grid, 500 miles apart, and a very different answer to how much backup a household needs.</p>
-        </div>
-
-        <div class="section-block">
-          <h3>What it does</h3>
-          <div class="parts">
-            <div class="part"><h4>Risk model</h4><p>How exposed is this location? A dollar-denominated energy risk score, built from grid reliability history, rates and weather, covering more than 38,000 US zip codes.</p></div>
-            <div class="part"><h4>Decision model</h4><p>What should be done about it? A recommendation across three tiers: keep the phone charged and the fridge cold, keep the household comfortable and working, or keep the whole house running.</p></div>
-          </div>
-        </div>
-
-        <div class="section-block">
-          <h3>Where the score plugs in</h3>
-          <p>MaruCapital sells the data. It is a B2B score that slots into decisions already being made without it.</p>
-          <ul class="stack">
-            <li><strong>Installers:</strong> the score changes what they recommend.</li>
-            <li><strong>Lenders:</strong> the score prices the loan correctly.</li>
-            <li><strong>Insurers:</strong> energy risk as the next underwriting layer after flood, fire and wind.</li>
-            <li><strong>Utilities:</strong> granular risk data for hardening budgets.</li>
-          </ul>
-        </div>
-
-        <div class="section-block">
-          <h3>How it was built</h3>
-          <p>I am one of three co-founders and built the product: the data pipeline, both models, the site and the interactive demo. It moved onto the Aught Hour stack in December 2026.</p>
-          <ul class="stack">
-            <li><strong>Models:</strong> Python, over public grid reliability, utility rate and weather data. The scoring weights stay server-side.</li>
-            <li><strong>Site and demo:</strong> FastAPI on Render, serving the public pages and a password-gated demo.</li>
-            <li><strong>Ops:</strong> a health check pinged every five minutes.</li>
-          </ul>
-        </div>
-
-        <div class="section-block">
-          <h3>Why it lives here</h3>
-          <p>Aught Hour is an incubator as much as a studio. Builds get made, used by real people, and then either grow or get kept alive as working showcases. MaruCapital is a company with its own team; Aught Hour is where its product was built and where the site runs. To see the score on your own portfolio, <a href="/#contact">get in touch</a>.</p>
-        </div>
-
-        <a class="back" href="/projects/">&larr; All projects</a>
-      </div>
     </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <a href="#" class="footer-home">Back to Top</a>
-      <nav class="footer-links">
-        <a href="/terms.html">Terms of Service</a>
-        <a href="/privacy.html">Privacy Policy</a>
-      </nav>
-      <div class="footer-meta">
-        &copy; <span id="year"></span> Aught Hour LLC. All rights reserved.
-      </div>
+    <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image:url('/projects/marucapital/static/img/power-outage.jpg'); background-position: center 30%"></div>
+        <div class="hero-slide-content">
+            <h1>No Power. No Data.<br>No Decisions.</h1>
+            <p>Every physical asset is appraised, insured, and financed assuming the grid is reliable. It isn't.</p>
+            <a href="/projects/marucapital/contact/" class="btn-gold">Let's Talk</a>
+        </div>
     </div>
-  </footer>
+    <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image:url('/projects/marucapital/static/img/medical-equipment.jpg'); background-position: center 35%"></div>
+        <div class="hero-slide-content">
+            <h1>The Score That Changes Decisions.</h1>
+            <p>Location-level energy risk intelligence for the workflows that need it most.</p>
+            <a href="/projects/marucapital/contact/" class="btn-gold">Let's Talk</a>
+        </div>
+    </div>
+    <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image:url('/projects/marucapital/static/img/family-security.jpg'); background-position: center 20%"></div>
+        <div class="hero-slide-content">
+            <h1>Know the Risk.<br>Right-Size the Solution.</h1>
+            <p>From life safety to whole-home continuity - the right recommendation for every address.</p>
+            <a href="/projects/marucapital/contact/" class="btn-gold">Let's Talk</a>
+        </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+</section>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+<!-- Stats -->
+<section class="stats">
+    <div class="stats-grid">
+        <div>
+            <div class="stat-number red">34x</div>
+            <div class="stat-label">Projected increase in grid disruption by 2030</div>
+        </div>
+        <div>
+            <div class="stat-number navy">38,000+</div>
+            <div class="stat-label">US zip codes scored for energy risk</div>
+        </div>
+        <div>
+            <div class="stat-number navy">$0</div>
+            <div class="stat-label">Cost of knowing your exposure before it matters</div>
+        </div>
+    </div>
+</section>
+
+<!-- Value Prop -->
+<section class="value-prop">
+    <div class="value-prop-inner">
+        <div class="value-prop-text">
+            <div class="value-label">The Problem</div>
+            <h2>Every physical asset is appraised, insured, and financed assuming the grid is reliable.</h2>
+            <p class="body-text">The signals exist. They're just not connected to the decisions where money moves. Maru connects grid fragility data to the workflows that need it most.</p>
+        </div>
+        <div class="value-prop-image">
+            <img src="/projects/marucapital/static/img/hero-home.jpg" alt="Energy infrastructure" class="value-prop-img">
+        </div>
+    </div>
+</section>
+
+<!-- Logo Marquee -->
+<section class="logo-marquee-section">
+    <div class="logo-marquee-label">Team Experience</div>
+    <div class="logo-marquee">
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/global-lending.png" alt="Global Lending Services"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/americredit.png" alt="AmeriCredit"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/climate-earth.png" alt="Climate Earth"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/yahoo.svg" alt="Yahoo"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/verizon.svg" alt="Verizon"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/ibm.svg" alt="IBM"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/visa.svg" alt="Visa"></div>
+        <!-- duplicate for seamless loop -->
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/global-lending.png" alt="Global Lending Services"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/americredit.png" alt="AmeriCredit"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/climate-earth.png" alt="Climate Earth"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/yahoo.svg" alt="Yahoo"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/verizon.svg" alt="Verizon"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/ibm.svg" alt="IBM"></div>
+        <div class="logo-marquee-item"><img src="/projects/marucapital/static/img/visa.svg" alt="Visa"></div>
+    </div>
+</section>
+
+<!-- Track Record -->
+<section class="track-record">
+    <div class="value-label">We've Done This Before</div>
+    <h2>Idea to exit, more than once.</h2>
+    <p class="body-text">Our team has gone from idea to exit multiple times. Our expertise spans electrification, finance, and software - exactly the disciplines required to score energy risk at the location level.</p>
+    <a href="/projects/marucapital/about/#team">Meet the Team &rarr;</a>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>See the score in action.</h2>
+    <p>We'll show you where your portfolio is exposed.</p>
+    <a href="/projects/marucapital/contact/" class="btn-gold">Let's Talk</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d88e26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span>Maru<span class="gold">Capital</span></span>
+            </div>
+            <div class="footer-tagline">Scoring energy risk at the location level.</div>
+        </div>
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/projects/marucapital/about/">About</a></li>
+                    <li><a href="/projects/marucapital/how-it-works/">How It Works</a></li>
+                    <li><a href="/projects/marucapital/blog/">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="/projects/marucapital/contact/">Get in Touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Maru Capital. All rights reserved.</span>
+        <div class="footer-legal">
+            <a href="/projects/">Aught Hour Projects</a>
+            <a href="https://aughthour.com/privacy.html" target="_blank">Privacy</a>
+            <a href="https://aughthour.com/terms.html" target="_blank">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Hamburger menu
+    document.getElementById('hamburger').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Hero carousel
+    const slides = document.querySelectorAll('.hero-slide');
+    const dotsContainer = document.getElementById('heroDots');
+    let current = 0;
+    let timer;
+
+    // Build dots
+    slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goTo(i);
+        dotsContainer.appendChild(dot);
+    });
+
+    function goTo(i) {
+        slides[current].classList.remove('active');
+        dotsContainer.children[current].classList.remove('active');
+        current = i;
+        slides[current].classList.add('active');
+        dotsContainer.children[current].classList.add('active');
+        resetTimer();
+    }
+
+    function next() { goTo((current + 1) % slides.length); }
+    function prev() { goTo((current - 1 + slides.length) % slides.length); }
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, 6000);
+    }
+
+    // Click left/right to navigate
+    document.querySelector('.hero').addEventListener('click', function(e) {
+        if (e.target.closest('.hero-dots') || e.target.closest('a')) return;
+        var x = e.clientX / window.innerWidth;
+        if (x < 0.35) prev();
+        else if (x > 0.65) next();
+    });
+
+    resetTimer();
+</script>
+
 </body>
 </html>
