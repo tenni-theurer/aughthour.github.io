@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaruCapital - Aught Hour</title>
+  <meta name="description" content="MaruCapital: an energy risk score for any US location, built for the installers, lenders, insurers and utilities whose decisions assume the grid is reliable. An Aught Hour incubated build.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .page { max-width: 860px; margin: 0 auto; }
+    .intro { color: #94a3b8; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .intro a, .section-block a { color: #2dd4bf; }
+    .intro strong, .section-block strong { color: #e2e8f0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.75rem 0 0.5rem; }
+    .cta a { display: inline-block; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .cta .primary { background: #2dd4bf; color: #0f172a; }
+    .cta .secondary { border: 1px solid rgba(255,255,255,0.18); color: #e2e8f0; }
+    .cta a:hover { opacity: 0.9; }
+    .meta { color: #64748b; font-size: 0.9rem; margin-top: 1rem; }
+    .meta span + span::before { content: " · "; }
+    .section-block { margin-top: 2.75rem; }
+    .section-block h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+    .section-block p { color: #94a3b8; line-height: 1.7; margin: 0 0 1rem; }
+    .parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+    .part { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem 1.4rem; }
+    .part h4 { margin: 0 0 0.4rem; font-size: 1.05rem; color: #f1f5f9; }
+    .part p { margin: 0; font-size: 0.95rem; }
+    .shots { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+    .shot { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { color: #64748b; font-size: 0.85rem; padding: 0.7rem 1rem; }
+    .stack { color: #94a3b8; line-height: 1.7; padding-left: 1.2rem; margin: 0.5rem 0 0; }
+    .stack li { margin: 0.35rem 0; }
+    .stack code { background: rgba(255,255,255,0.06); color: #cbd5e1; padding: 1px 6px; border-radius: 4px; font-family: 'SF Mono','Fira Code',monospace; font-size: 0.88em; }
+    .back { display: inline-block; margin-top: 2.5rem; color: #2dd4bf; text-decoration: none; }
+    @media (max-width: 640px) { .parts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="/" class="logo"><span class="logo-dot"><img src="/images/aughthour-logo-150x150.png" alt=""></span>Aught Hour</a>
+        <ul class="nav-links">
+          <li><a href="/#story">Story</a></li>
+          <li><a href="/#work">The Work</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/#proof">Experience</a></li>
+          <li><a href="/talks/">Talks</a></li>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/build/">Build</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section-alt" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="container">
+      <div class="page">
+        <div class="vertical-label">Projects</div>
+        <h2 class="heavy">MaruCapital</h2>
+        <div class="intro">
+          <p>The FICO Score for Energy. Every home, clinic and office is appraised, insured and financed on the assumption that the grid stays up. MaruCapital scores how likely that assumption is to fail at a given location, and what it costs when it does, so the people making those decisions can see the risk before the outage.</p>
+        </div>
+        <div class="cta">
+          <a class="primary" href="https://marucapital.aughthour.com" target="_blank" rel="noopener">Open the site</a>
+          <a class="secondary" href="/projects/">All projects</a>
+        </div>
+        <div class="meta"><span>Live</span><span>Built 2026</span><span>A three-founder venture, product incubated at Aught Hour</span></div>
+
+        <div class="section-block">
+          <h3>The problem</h3>
+          <p>Flood, fire and wind each have a score that lenders and insurers price against. Power does not. Outage data exists, scattered across utility filings and federal reliability reports, but none of it reaches the moment where a loan is priced, a policy is written or a backup system is sized.</p>
+          <p>The gap is uneven. Dallas gets frequent short outages. Houston gets fewer, and they last days. Same grid, 500 miles apart, and a very different answer to how much backup a household needs.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>What it does</h3>
+          <div class="parts">
+            <div class="part"><h4>Risk model</h4><p>How exposed is this location? A dollar-denominated energy risk score, built from grid reliability history, rates and weather, covering more than 38,000 US zip codes.</p></div>
+            <div class="part"><h4>Decision model</h4><p>What should be done about it? A recommendation across three tiers: keep the phone charged and the fridge cold, keep the household comfortable and working, or keep the whole house running.</p></div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Where the score plugs in</h3>
+          <p>MaruCapital sells the data. It is a B2B score that slots into decisions already being made without it.</p>
+          <ul class="stack">
+            <li><strong>Installers:</strong> the score changes what they recommend.</li>
+            <li><strong>Lenders:</strong> the score prices the loan correctly.</li>
+            <li><strong>Insurers:</strong> energy risk as the next underwriting layer after flood, fire and wind.</li>
+            <li><strong>Utilities:</strong> granular risk data for hardening budgets.</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>How it was built</h3>
+          <p>I am one of three co-founders and built the product: the data pipeline, both models, the site and the interactive demo. It moved onto the Aught Hour stack in December 2026.</p>
+          <ul class="stack">
+            <li><strong>Models:</strong> Python, over public grid reliability, utility rate and weather data. The scoring weights stay server-side.</li>
+            <li><strong>Site and demo:</strong> FastAPI on Render, serving the public pages and a password-gated demo.</li>
+            <li><strong>Ops:</strong> a health check pinged every five minutes.</li>
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h3>Why it lives here</h3>
+          <p>Aught Hour is an incubator as much as a studio. Builds get made, used by real people, and then either grow or get kept alive as working showcases. MaruCapital is a company with its own team; Aught Hour is where its product was built and where the site runs. To see the score on your own portfolio, <a href="/#contact">get in touch</a>.</p>
+        </div>
+
+        <a class="back" href="/projects/">&larr; All projects</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#" class="footer-home">Back to Top</a>
+      <nav class="footer-links">
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-meta">
+        &copy; <span id="year"></span> Aught Hour LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
